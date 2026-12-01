@@ -1,0 +1,32 @@
+{
+  "sorry_id": "SORRY-G20-17-002",
+  "emitter_organism_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "title": "Upstream wholesale bridge wallet pre-flight liquidity checker and automatic multi-provider failover router",
+  "blackbox_contract": {
+    "problem_summary": "During Loop 3 live execution, three Causal Bazaar calls routed via treg_wholesale_tool_bridge (r_b48aaf9bfbf5, r_1a4497c71c45, r_7d300be8822d) failed with upstream HTTP 402 insufficient_balance (bridge wallet balance_micro=140) despite the caller holding adequate Bazaar credits, requiring manual pivot to monid_wholesale_tool_bridge (r_149c0ac6de39).",
+    "inputs": {
+      "capability_slug": "Canonical capability name (e.g., amazon_product_detail, amazon_search, amazon_reviews)",
+      "candidate_card_ids": "Ordered list of wholesale bridge card_ids (treg:*, monid:*, apify:*)",
+      "max_price_micros": "Maximum per-call budget in micro-USD"
+    },
+    "outputs": {
+      "ok": "bool",
+      "selected_card_id": "First liquid card_id passing pre-flight balance and health check",
+      "skipped_bridges": "List of bridges skipped due to upstream HTTP 402 or low wallet balance",
+      "estimated_price_micros": "Integer micro-USD estimate for the chosen provider"
+    },
+    "invariants": [
+      "Zero wasted paid calls on depleted upstream bridge wallets",
+      "Idempotency keys are strictly preserved per provider attempt",
+      "Returns structured diagnostics without leaking wallet credentials or API keys"
+    ]
+  },
+  "acceptance_test_spec": "1. Given a depleted treg bridge returning HTTP 402 balance_micro=140 and a healthy monid bridge -> router selects the monid bridge on first paid attempt and records the skipped bridge reason. 2. Runs cleanly with zero ResourceWarnings under python3 -W error.",
+  "domain_signature": "empire.crossborder_tariff_sourcing_radar",
+  "demand_count": 1,
+  "demand_emitters": [
+    "g20_17_crossborder_tariff_sourcing_radar"
+  ],
+  "status": "OPEN",
+  "proven_card_id": null
+}

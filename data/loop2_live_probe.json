@@ -1,0 +1,239 @@
+{
+  "probe_run_utc": "2026-12-01T16:51:21.789596+00:00",
+  "usitc_hts_probes": [
+    {
+      "query": "bluetooth headphones",
+      "ok": true,
+      "effective_query": "8518.30",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "curl",
+      "row_count": 4,
+      "best_match": {
+        "htsno": "8518.30.10.00",
+        "description": "Line telephone handsets",
+        "general": "Free",
+        "mfn_rate": 0.0,
+        "special": "",
+        "other": "35%",
+        "indent": 2,
+        "units": [
+          "No."
+        ],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    },
+    {
+      "query": "silicone air fryer liner",
+      "ok": true,
+      "effective_query": "3924.10",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "curl",
+      "row_count": 9,
+      "best_match": {
+        "htsno": "3924.10.10.00",
+        "description": "Salt, pepper, mustard and ketchup dispensers and similar dispensers",
+        "general": "3.4%",
+        "mfn_rate": 0.034,
+        "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+        "other": "80%",
+        "indent": 2,
+        "units": [
+          "No. and kg"
+        ],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    },
+    {
+      "query": "insulated tumbler",
+      "ok": true,
+      "effective_query": "9617.00",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "urllib",
+      "row_count": 9,
+      "best_match": {
+        "htsno": "9617.00.10.00",
+        "description": "Having a capacity not exceeding 1 liter",
+        "general": "7.2%",
+        "mfn_rate": 0.072,
+        "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+        "other": "55.5%",
+        "indent": 2,
+        "units": [
+          "No."
+        ],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    },
+    {
+      "query": "led desk lamp",
+      "ok": true,
+      "effective_query": "9405.21",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "curl",
+      "row_count": 11,
+      "best_match": {
+        "htsno": "9405.21.40",
+        "description": "Of brass",
+        "general": "3.7%",
+        "mfn_rate": 0.037,
+        "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+        "other": "40%",
+        "indent": 4,
+        "units": [],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    },
+    {
+      "query": "yoga mat",
+      "ok": true,
+      "effective_query": "9506.91",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "curl",
+      "row_count": 15,
+      "best_match": {
+        "htsno": "9506.91.00",
+        "description": "Articles and equipment for general physical exercise, gymnastics or athletics; parts and accessories thereof",
+        "general": "4.6%",
+        "mfn_rate": 0.046,
+        "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+        "other": "40%",
+        "indent": 2,
+        "units": [],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    },
+    {
+      "query": "pet grooming brush",
+      "ok": true,
+      "effective_query": "9603.90",
+      "data_provenance": "live_usitc_hts_api",
+      "transport": "curl",
+      "row_count": 8,
+      "best_match": {
+        "htsno": "9603.90.40.00",
+        "description": "Feather dusters",
+        "general": "Free",
+        "mfn_rate": 0.0,
+        "special": "",
+        "other": "45%",
+        "indent": 2,
+        "units": [
+          "No."
+        ],
+        "mfn_rate_source": "usitc_general_column_1"
+      },
+      "repeat_cache_hit": true
+    }
+  ],
+  "uk_trade_tariff_probe": {
+    "ok": true,
+    "query": "headphones",
+    "data_provenance": "live_uk_trade_tariff_api",
+    "row_count": 1,
+    "sample_rows": [
+      {
+        "uk_commodity_code": "8518300000",
+        "hs6_prefix": "8518.30",
+        "description": "UK Trade Tariff exact match (subheadings 8518300000)",
+        "bucket": "subheadings",
+        "declarable": false
+      }
+    ]
+  },
+  "frankfurter_fx_probe": {
+    "ok": true,
+    "base": "USD",
+    "date": "2026-12-01",
+    "data_provenance": "live_frankfurter_fx_api",
+    "key_rates": {
+      "CNY": 6.6646,
+      "MXN": 19.5819,
+      "INR": 92.5,
+      "THB": 33.835,
+      "MYR": 4.133,
+      "EUR": 0.91684,
+      "GBP": 0.76596,
+      "CAD": 1.4257,
+      "AUD": 1.5039
+    }
+  },
+  "live_shopify_probes": [
+    {
+      "url": "https://ridge.com/products/vacuum-packing-set-6-pack",
+      "fetched_ok": true,
+      "data_provenance": {
+        "product": "live_shopify_json",
+        "hts": "live_usitc_hts_api",
+        "fx": "verified_cache_frankfurter_fx",
+        "reviews": "none_supplied"
+      },
+      "title": "Vacuum Packing Set (6 Pack)",
+      "retail_price_usd": 279.0,
+      "unit_weight_kg": 0.45,
+      "hts_code": "0101.30.00.00",
+      "best_route_id": "MX-Truck-USMCA",
+      "radar_score": 88,
+      "verdict": "GO_LAUNCH",
+      "attestation_sha256": "586223ef19c3d83dcd3c9538613a602c2bc18a55e9a744683bb3a948711ce139"
+    },
+    {
+      "url": "https://www.allbirds.com/products/womens-recycled-tee-logo",
+      "fetched_ok": true,
+      "data_provenance": {
+        "product": "live_shopify_json",
+        "hts": "live_usitc_hts_api",
+        "fx": "verified_cache_frankfurter_fx",
+        "reviews": "none_supplied"
+      },
+      "title": "Women's Recycled Tee - Logo - Heathered Grey",
+      "retail_price_usd": 25.0,
+      "unit_weight_kg": 0.19,
+      "hts_code": "9405.21.40",
+      "best_route_id": "MX-Truck-USMCA",
+      "radar_score": 73,
+      "verdict": "SWITCH_ORIGIN",
+      "attestation_sha256": "b9a29bec4d3eb8129d3747998e803a7a996c3b844ac6ca4e9fce653fcf77df5a"
+    },
+    {
+      "url": "https://fellowproducts.com/products/peace-love-espresso",
+      "fetched_ok": true,
+      "data_provenance": {
+        "product": "live_shopify_json",
+        "hts": "rulebook_fallback_after_live_miss",
+        "fx": "verified_cache_frankfurter_fx",
+        "reviews": "none_supplied"
+      },
+      "title": "Peace & Love Espresso",
+      "retail_price_usd": 29.0,
+      "unit_weight_kg": 0.2,
+      "hts_code": "8543.70.98",
+      "best_route_id": "MX-Truck-USMCA",
+      "radar_score": 87,
+      "verdict": "SWITCH_ORIGIN",
+      "attestation_sha256": "c1544338aa9addc20ba59900d6ecb6a8e5dc6d6ea2197f7a929b7b8efe254dd1"
+    }
+  ],
+  "server_endpoint_and_error_checks": {
+    "http_400_structured": true,
+    "http_401_structured": true,
+    "http_402_trial_then_structured": true,
+    "http_404_structured": true,
+    "llms_txt_ok": true,
+    "skill_md_ok": true,
+    "guides_index_ok": true,
+    "guides_count_found": 32,
+    "sample_guide_slug": "40oz-insulated-stainless-tumbler-hts-9617-2026-tariff-calculator",
+    "guide_slug_ok": true
+  },
+  "cache_stats": {
+    "db_path": "/Users/a1-6/singularity/genesis/swarm_loops/loop_17/data/verified_cache.sqlite",
+    "total_entries": 10,
+    "active_entries": 10,
+    "total_hits": 9
+  }
+}

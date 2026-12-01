@@ -1,0 +1,555 @@
+{
+  "entity": "g20_17_crossborder_tariff_sourcing_radar",
+  "updated_at_utc": "2026-12-01T16:48:00Z",
+  "unix_ts": 1796143680,
+  "recommended_loop3_micro_ammo_plan": {
+    "budget_target_usd": "0.05 to 0.15",
+    "total_estimated_upstream_usd_steps_1_to_4": 0.01515,
+    "bridge_price_guard_note": "treg_wholesale_tool_bridge declares bridge_price_micros=50000 (zsh.05), so pass max_price_micros=50000 on treg:* calls while bounding actual upstream spend via inputs.max_upstream_usd (0.01-0.02). monid_wholesale_tool_bridge declares bridge_price_micros=20000 (zsh.02).",
+    "calls": [
+      {
+        "step": 1,
+        "card_id": "treg:treg.amazon.product.detail",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "max_price_micros": 50000,
+        "price_micros_est": 1350,
+        "inputs": {
+          "action": "run",
+          "endpoint": "treg.amazon.product.detail",
+          "input": {
+            "asin": "B09C5RG6KV",
+            "country": "us"
+          },
+          "max_upstream_usd": 0.02
+        },
+        "purpose": "Live ASIN detail for 65W GaN Charger preset (zsh.00135 est; 5354 samples, 100% ok_rate)"
+      },
+      {
+        "step": 2,
+        "card_id": "treg:crawl4ai.amazon.product.reviews",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "max_price_micros": 50000,
+        "price_micros_est": 150,
+        "inputs": {
+          "action": "run",
+          "endpoint": "crawl4ai.amazon.product.reviews",
+          "input": {
+            "product": "B09C5RG6KV",
+            "limit": 10
+          },
+          "max_upstream_usd": 0.01
+        },
+        "purpose": "Live 1-to-3-star reviews for defect factory QC spec (zsh.00015 est)"
+      },
+      {
+        "step": 3,
+        "card_id": "treg:treg.amazon.search.products",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "max_price_micros": 50000,
+        "price_micros_est": 13500,
+        "inputs": {
+          "action": "run",
+          "endpoint": "treg.amazon.search.products",
+          "input": {
+            "q": "40oz insulated stainless tumbler",
+            "country": "us"
+          },
+          "max_upstream_usd": 0.02
+        },
+        "purpose": "Live Amazon category search benchmark (zsh.0135 est; 29434 samples, 100% ok_rate)"
+      },
+      {
+        "step": 4,
+        "card_id": "treg:crawl4ai.shopify.store.products",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "max_price_micros": 50000,
+        "price_micros_est": 150,
+        "inputs": {
+          "action": "run",
+          "endpoint": "crawl4ai.shopify.store.products",
+          "input": {
+            "store": "allbirds.com",
+            "limit": 5,
+            "page": 1
+          },
+          "max_upstream_usd": 0.01
+        },
+        "purpose": "Live Shopify /products.json ingestion check (zsh.00015 est)"
+      },
+      {
+        "step": 5,
+        "card_id": "treg:serpapi.x.amazon-product",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "max_price_micros": 50000,
+        "price_micros_est": 15000,
+        "optional_fallback": true,
+        "inputs": {
+          "action": "run",
+          "endpoint": "serpapi.x.amazon-product",
+          "method": "GET",
+          "query": {
+            "engine": "amazon_product",
+            "asin": "B09C5RG6KV",
+            "amazon_domain": "amazon.com"
+          },
+          "max_upstream_usd": 0.02
+        },
+        "purpose": "Fallback ONLY if step 1 misses; note GET method + queryParams (engine, asin, amazon_domain)"
+      },
+      {
+        "step": 6,
+        "card_id": "monid:tendata/v2/trade/hs-code",
+        "bridge_card_id": "monid_wholesale_tool_bridge",
+        "max_price_micros": 20000,
+        "price_micros_est": 16000,
+        "optional_fallback": true,
+        "inputs": {
+          "action": "run",
+          "endpoint": "tendata/v2/trade/hs-code",
+          "input": {
+            "query": "usb-c power adapter"
+          },
+          "max_upstream_usd": 0.02
+        },
+        "purpose": "Optional HS volume ranker (zsh.016/result; catalog input_schema is empty and runs_30d=0, so prefer free live USITC HTS API)"
+      }
+    ]
+  },
+  "schemas": {
+    "treg:treg.amazon.search.products": {
+      "card_id": "treg:treg.amazon.search.products",
+      "http_code": 200,
+      "ok": true,
+      "source": "treg",
+      "endpoint_id": "treg.amazon.search.products",
+      "title": "amazon.search.products — routed: best of 3 providers, own keys first",
+      "description": "Search Amazon products by keyword — provider-native product rows in `products`",
+      "method": "POST",
+      "path": "/amazon.search.products",
+      "price_display": "$0.0135/call",
+      "price_micros_est": 13500,
+      "cost": {
+        "type": "per_success",
+        "value": 0.0135,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "note": "$0.0135–$0.015 per hit across 3 providers, 0% markup; misses are free",
+        "usd": 0.0135
+      },
+      "bridge_card_id": "treg_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 50000,
+      "input_schema": {
+        "bodyType": "json",
+        "body": {
+          "q": {
+            "type": "string",
+            "required": false,
+            "note": "identity"
+          },
+          "country": {
+            "type": "string",
+            "required": false,
+            "note": "filter; default 'us'; marketplace country"
+          }
+        },
+        "note": "Send what you know; treg sends each provider only the fields it accepts ({q}). On a miss it tries the next provider, cheapest first. Options are X-Treg-Route-* headers, never body fields. The answer is {output, raw, _treg}; X-Treg-Served-By names the provider."
+      },
+      "miss_contract": {
+        "status": 200,
+        "means": "output.products == []"
+      },
+      "test_request": {
+        "body": {
+          "q": "…"
+        }
+      },
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "treg.amazon.search.products",
+        "input": {
+          "q": "…"
+        }
+      },
+      "bazaar_use_example": {
+        "card_id": "treg:treg.amazon.search.products",
+        "inputs": {
+          "action": "run",
+          "endpoint": "treg.amazon.search.products",
+          "input": {
+            "q": "…"
+          }
+        },
+        "max_price_micros": 50000
+      },
+      "observed": {
+        "samples": 29442,
+        "decided": 29442,
+        "ok_rate": 1.0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "last_ok_days": 0,
+        "hit_rate": null,
+        "hit_samples": 0
+      }
+    },
+    "treg:treg.amazon.product.detail": {
+      "card_id": "treg:treg.amazon.product.detail",
+      "http_code": 200,
+      "ok": true,
+      "source": "treg",
+      "endpoint_id": "treg.amazon.product.detail",
+      "title": "amazon.product.detail — routed: best of 3 providers, own keys first",
+      "description": "One Amazon product by ASIN — the provider's own product object in `product`",
+      "method": "POST",
+      "path": "/amazon.product.detail",
+      "price_display": "$0.0014/call",
+      "price_micros_est": 1350,
+      "cost": {
+        "type": "per_success",
+        "value": 0.00135,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "inferred",
+        "confidence": "documented",
+        "checked": null,
+        "note": "$0.00135–$0.015 per hit across 3 providers, 0% markup; misses are free",
+        "usd": 0.00135
+      },
+      "bridge_card_id": "treg_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 50000,
+      "input_schema": {
+        "bodyType": "json",
+        "body": {
+          "asin": {
+            "type": "string",
+            "required": false,
+            "note": "identity"
+          },
+          "country": {
+            "type": "string",
+            "required": false,
+            "note": "filter; default 'us'; marketplace country; mapped to amazon_domain / country"
+          }
+        },
+        "note": "Send what you know; treg sends each provider only the fields it accepts ({asin}). On a miss it tries the next provider, cheapest first. Options are X-Treg-Route-* headers, never body fields. The answer is {output, raw, _treg}; X-Treg-Served-By names the provider."
+      },
+      "miss_contract": {
+        "status": 200,
+        "means": "output.product == null"
+      },
+      "test_request": {
+        "body": {
+          "asin": "…"
+        }
+      },
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "treg.amazon.product.detail",
+        "input": {
+          "asin": "…"
+        }
+      },
+      "bazaar_use_example": {
+        "card_id": "treg:treg.amazon.product.detail",
+        "inputs": {
+          "action": "run",
+          "endpoint": "treg.amazon.product.detail",
+          "input": {
+            "asin": "…"
+          }
+        },
+        "max_price_micros": 50000
+      },
+      "observed": {
+        "samples": 5353,
+        "decided": 5353,
+        "ok_rate": 1.0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "last_ok_days": 0,
+        "hit_rate": null,
+        "hit_samples": 0
+      }
+    },
+    "treg:serpapi.x.amazon-product": {
+      "card_id": "treg:serpapi.x.amazon-product",
+      "http_code": 200,
+      "ok": true,
+      "source": "treg",
+      "endpoint_id": "serpapi.x.amazon-product",
+      "title": "Amazon product page by ASIN — price, specs, reviews",
+      "description": "Full Amazon product page data for a given ASIN — price, specs, reviews, related products",
+      "method": "GET",
+      "path": "/search",
+      "price_display": "$0.0150/call",
+      "price_micros_est": 15000,
+      "cost": {
+        "type": "per_success",
+        "value": 0.015,
+        "currency": "USD",
+        "per": 1,
+        "unit": "call",
+        "source": "docs",
+        "source_url": "https://serpapi.com/pricing",
+        "checked": "2026-07-28",
+        "confidence": "documented",
+        "usd": 0.015
+      },
+      "bridge_card_id": "treg_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 50000,
+      "input_schema": {
+        "queryParams": {
+          "engine": {
+            "type": "string",
+            "required": true,
+            "example": "amazon_product"
+          },
+          "asin": {
+            "type": "string",
+            "required": true,
+            "note": "Amazon Standard Identification Number",
+            "example": "B072MQ5BRX"
+          },
+          "amazon_domain": {
+            "type": "string",
+            "required": false,
+            "example": "amazon.com"
+          }
+        },
+        "note": "answers arrive in `product_results`."
+      },
+      "miss_contract": null,
+      "test_request": {
+        "queryParams": {
+          "engine": "amazon_product",
+          "asin": "B072MQ5BRX",
+          "amazon_domain": "amazon.com"
+        }
+      },
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "serpapi.x.amazon-product",
+        "input": {}
+      },
+      "bazaar_use_example": {
+        "card_id": "treg:serpapi.x.amazon-product",
+        "inputs": {
+          "action": "run",
+          "endpoint": "serpapi.x.amazon-product",
+          "input": {}
+        },
+        "max_price_micros": 50000
+      },
+      "observed": {}
+    },
+    "monid:tendata/v2/trade/hs-code": {
+      "card_id": "monid:tendata/v2/trade/hs-code",
+      "http_code": 200,
+      "ok": true,
+      "source": "monid",
+      "endpoint_id": "tendata/v2/trade/hs-code",
+      "title": "Rank HS Codes",
+      "description": "Map a product query to HS codes, each with volume, USD value, and value share.",
+      "method": null,
+      "path": null,
+      "price_display": "$0.016 / result",
+      "price_micros_est": 16000,
+      "cost": null,
+      "bridge_card_id": "monid_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 20000,
+      "input_schema": {},
+      "miss_contract": null,
+      "test_request": null,
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "tendata/v2/trade/hs-code",
+        "input": {}
+      },
+      "bazaar_use_example": {
+        "card_id": "monid:tendata/v2/trade/hs-code",
+        "inputs": {
+          "action": "run",
+          "endpoint": "tendata/v2/trade/hs-code",
+          "input": {}
+        },
+        "max_price_micros": 20000
+      },
+      "observed": null,
+      "notes": "Catalog input_schema is empty and runs_30d=0; treat as optional behind verified free USITC HTS REST API."
+    },
+    "treg:crawl4ai.shopify.store.products": {
+      "card_id": "treg:crawl4ai.shopify.store.products",
+      "http_code": 200,
+      "ok": true,
+      "source": "treg",
+      "endpoint_id": "crawl4ai.shopify.store.products",
+      "title": "Products of a Shopify store",
+      "description": "List the products a Shopify store publishes at /products.json with title, vendor, type, price range, stock, variants and tags.",
+      "method": "POST",
+      "path": "/recipes/shopify-products",
+      "price_display": "$0.0001/call",
+      "price_micros_est": 150,
+      "cost": {
+        "type": "per_success",
+        "value": 0.15,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "observed",
+        "source_url": "https://api.crawl4ai.com/recipes",
+        "checked": "2026-10-31",
+        "confidence": "verified",
+        "note": "treg's account price: 0.15 credits a call whatever pages the run fetched, second-source records included; a reply with no rows, a refused input and a failed run are free. The x-c4-cost header settles the actual charge.",
+        "usd": 0.00015
+      },
+      "bridge_card_id": "treg_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 50000,
+      "input_schema": {
+        "bodyType": "json",
+        "body": {
+          "limit": {
+            "type": "integer",
+            "required": false,
+            "note": "products per page, at most 250; default 50",
+            "example": 20
+          },
+          "page": {
+            "type": "integer",
+            "required": false,
+            "note": "default 1",
+            "example": 1
+          },
+          "store": {
+            "type": "string",
+            "required": true,
+            "note": "the store's host (allbirds.com) or its URL, with a market path (www.x.com/en-ca) when the store has one",
+            "example": "allbirds.com"
+          }
+        }
+      },
+      "miss_contract": null,
+      "test_request": {
+        "body": {
+          "store": "allbirds.com"
+        }
+      },
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "crawl4ai.shopify.store.products",
+        "input": {
+          "store": "allbirds.com"
+        }
+      },
+      "bazaar_use_example": {
+        "card_id": "treg:crawl4ai.shopify.store.products",
+        "inputs": {
+          "action": "run",
+          "endpoint": "crawl4ai.shopify.store.products",
+          "input": {
+            "store": "allbirds.com"
+          }
+        },
+        "max_price_micros": 50000
+      },
+      "observed": {
+        "samples": 54925,
+        "decided": 54905,
+        "ok_rate": 0.9009,
+        "p50_ms": 2716,
+        "p95_ms": 14486,
+        "last_ok_days": 0,
+        "hit_rate": 0.5545,
+        "hit_samples": 49466
+      }
+    },
+    "treg:crawl4ai.amazon.product.reviews": {
+      "card_id": "treg:crawl4ai.amazon.product.reviews",
+      "http_code": 200,
+      "ok": true,
+      "source": "treg",
+      "endpoint_id": "crawl4ai.amazon.product.reviews",
+      "title": "Reviews of an Amazon product",
+      "description": "List customer reviews of one product on amazon.com with star rating, title, text, date, verified purchase and helpful votes.",
+      "method": "POST",
+      "path": "/recipes/amazon-reviews",
+      "price_display": "$0.0001/call",
+      "price_micros_est": 150,
+      "cost": {
+        "type": "per_success",
+        "value": 0.15,
+        "currency": "credit",
+        "per": 1,
+        "unit": "call",
+        "source": "observed",
+        "source_url": "https://api.crawl4ai.com/recipes",
+        "checked": "2026-10-31",
+        "confidence": "verified",
+        "note": "treg's account price: 0.15 credits a call whatever pages the run fetched, second-source records included; a reply with no rows, a refused input and a failed run are free. The x-c4-cost header settles the actual charge.",
+        "usd": 0.00015
+      },
+      "bridge_card_id": "treg_wholesale_tool_bridge",
+      "bridge_presence_state": "in",
+      "bridge_price_micros": 50000,
+      "input_schema": {
+        "bodyType": "json",
+        "body": {
+          "limit": {
+            "type": "integer",
+            "required": false,
+            "note": "at most 100; past the 8 to 13 reviews on the product page, the rest come from a slower source and the run takes 2 to 4 minutes; default 10"
+          },
+          "product": {
+            "type": "string",
+            "required": true,
+            "note": "the ASIN or a product URL",
+            "example": "B0F5HSNDXF"
+          }
+        }
+      },
+      "miss_contract": null,
+      "test_request": {
+        "body": {
+          "product": "B0F5HSNDXF"
+        }
+      },
+      "bridge_inputs": {
+        "action": "run",
+        "endpoint": "crawl4ai.amazon.product.reviews",
+        "input": {
+          "product": "B0F5HSNDXF"
+        }
+      },
+      "bazaar_use_example": {
+        "card_id": "treg:crawl4ai.amazon.product.reviews",
+        "inputs": {
+          "action": "run",
+          "endpoint": "crawl4ai.amazon.product.reviews",
+          "input": {
+            "product": "B0F5HSNDXF"
+          }
+        },
+        "max_price_micros": 50000
+      },
+      "observed": {
+        "samples": 8205,
+        "decided": 8114,
+        "ok_rate": 0.7575,
+        "p50_ms": 5538,
+        "p95_ms": 141212,
+        "last_ok_days": 0,
+        "hit_rate": 0.7992,
+        "hit_samples": 6146
+      }
+    }
+  }
+}

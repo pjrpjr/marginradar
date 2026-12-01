@@ -1,0 +1,36 @@
+{
+  "sorry_id": "SORRY-G20-17-001",
+  "emitter_organism_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "title": "Deterministic USITC HTS Chapter 99 Section 301 & 2026 reciprocal tariff diff oracle with Federal Register effective-date tracking",
+  "blackbox_contract": {
+    "problem_summary": "The live USITC REST API (/reststop/search) returns Column 1 MFN rates and Chapter 1-97 descriptions, but Chapter 99 overlays (Section 301 List 1-4A modifications, 2026 reciprocal country proclamations, and Section 321 China/HK exclusion notices) must be reconciled separately against Federal Register updates and USITC Chapter 99 notes.",
+    "inputs": {
+      "hts_code": "8-to-10-digit US HTS classification code (e.g., 8504.40.95.20, 9617.00.30.00)",
+      "origin_country": "ISO-2 country of origin (CN, HK, VN, MX, IN, TH, ID, MY, TW)",
+      "as_of_date": "ISO-8601 date (YYYY-MM-DD) for tariff rule evaluation",
+      "usmca_qualified": "Boolean indicating verified USMCA Certificate of Origin"
+    },
+    "outputs": {
+      "ok": "bool",
+      "hts_code": "Normalized 10-digit HTS string",
+      "chapter_99_subheadings": "List of active 9903.xx subheadings and ad valorem percentages",
+      "section_301_rate": "Decimal ad valorem rate",
+      "reciprocal_2026_rate": "Decimal ad valorem rate",
+      "rule_diff_sha256": "SHA-256 digest of the active Chapter 99 rule snapshot",
+      "effective_date": "ISO-8601 effective date of the latest Federal Register notice"
+    },
+    "invariants": [
+      "Pure deterministic JSON output backed by official USITC / Federal Register sources",
+      "Zero silent fallbacks: explicitly surfaces provenance and effective date",
+      "Never caches HTTP errors or false-200 anti-bot pages"
+    ]
+  },
+  "acceptance_test_spec": "1. Query HTS 8504.40.95.20 from CN -> returns active 9903.88 Section 301 rate (0.25) plus active 2026 reciprocal overlay and non-empty rule_diff_sha256. 2. Query HTS 9617.00.30.00 from MX with usmca_qualified=true -> returns 0.0 duty and mpf_exempt=true. 3. Repeat query with unchanged upstream notice produces identical rule_diff_sha256 under python3 -W error.",
+  "domain_signature": "empire.crossborder_tariff_sourcing_radar",
+  "demand_count": 1,
+  "demand_emitters": [
+    "g20_17_crossborder_tariff_sourcing_radar"
+  ],
+  "status": "OPEN",
+  "proven_card_id": null
+}

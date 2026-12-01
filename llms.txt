@@ -1,0 +1,60 @@
+# MarginRadar
+
+> Deterministic 2026 cross-border landed-cost modeling, multi-origin US/UK/EU/CA/AU tariff route switching (China vs. Vietnam vs. Mexico USMCA vs. India vs. Thailand), 2026 Amazon FBA/Shopify/TikTok Shop unit economics, and 1-to-3-star review defect factory QC spec generation.
+
+MarginRadar (`g20_17_crossborder_tariff_sourcing_radar`) turns a single Amazon ASIN, Shopify product URL, or factory FOB quote into an attested landed-cost waterfall, ranked 6+ country shipping route table, tariff shock stress test (+10%/+25%/+50%), and supplier engineering fix checklist in under 5 seconds.
+
+## Pricing (Flat-Fee Credits via Creem.io — Zero Subscription Lock-In)
+
+- **Free Instant Trial**: 1 free full analysis run (`POST /api/try-free`, no card required)
+- **Starter Pack (`sku_marginradar_pack_100`)**: $29 one-time for 100 credits ($0.29/run, never expires)
+- **Seller Pro (`sku_marginradar_seller_pro_89`)**: $89/month recurring (`every-month`) for 500 credits/month ($0.178/run, cancel anytime)
+- **Agency & Brand Vault (`sku_marginradar_agency_1000`)**: $199 one-time for 1,000 credits ($0.199/run, never expires)
+
+## Core Endpoints
+
+- Storefront & Interactive Calculator: `GET /`
+- Service Health: `GET /health`
+- SKU Catalog: `GET /api/catalog`
+- Free Trial Audit (1 free run): `POST /api/try-free`
+- Full Product, Tariff, Margin & Review Spec Audit (1 credit): `POST /api/analyze`
+- Multi-Origin Tariff Route Comparator (1 credit): `POST /api/tariff-routes`
+- Live USITC & UK HTS Duty Lookup: `POST /api/hts-lookup`
+- 1-to-3-Star Review Defect Clustering & Factory QC Spec (1 credit): `POST /api/reviews-analyze`
+- Account Credit Balance: `GET /api/credits`
+- Create Creem Checkout Session: `POST /api/checkout`
+- Model Context Protocol (JSON-RPC 2.0): `POST /mcp`
+- Agent Skill Specification: `GET /skill.md`
+- 2026 Tariff & Sourcing Guides Hub: `GET /guides/`
+
+## MCP Tools (`POST /mcp`, JSON-RPC 2.0)
+
+- `analyze_product`: Full 2026 landed-cost waterfall, multi-origin tariff switch, channel margin KPIs, shock tests, review defect clusters, and `attestation_sha256`.
+- `compare_tariff_routes`: Ranks 9 origin and freight lanes (`CN-Sea-LCL`, `CN-Sea-FCL`, `CN-Air-DDP`, `VN-Sea-LCL`, `MX-Truck-USMCA`, `IN-Sea-LCL`, `TH-Sea-LCL`, and more) with per-unit and annualized savings vs. China baseline.
+- `lookup_hts_rate`: Live USITC HTS REST (`hts.usitc.gov`) and UK Trade Tariff search with Section 301 and 2026 reciprocal overlays.
+- `extract_review_gaps`: Deterministic 10-bucket clustering of 1-to-3-star buyer reviews into actionable factory QC and BOM upgrade specs.
+- `get_marginradar_catalog`: Returns current flat-fee Creem credit SKUs and pricing metadata.
+
+## Authoritative Data Feeds
+
+- Official USITC HTSUS REST API (`https://hts.usitc.gov/reststop/search`)
+- UK Trade Tariff API (`https://www.trade-tariff.service.gov.uk/api/v2/search`)
+- Frankfurter ECB Foreign Exchange API (`https://api.frankfurter.dev/v1/latest?base=USD`)
+- Direct Shopify product JSON (`/products/<handle>.json`) and optional Causal Bazaar / Treg wholesale product & review adapters
+- 2026 US policy overlays: Section 301 China schedules (7.5%–25%+), 2026 reciprocal country tariffs, FY2026 US MPF (0.3464%, min $32.71, max $634.62), Ocean HMF (0.125%), China/Hong Kong Section 321 de minimis closure flags, and 2026 Amazon FBA dimensional weight + 3.5% fuel surcharge + fourth-quarter peak storage.
+
+## High-Intent 2026 Sourcing Guides (`/guides/<slug>`)
+
+- `/guides/65w-gan-usb-c-charger-hts-8504-2026-tariff-landed-cost`: 65W GaN USB-C Charger (HTS 8504.40.95.20) CN vs VN vs MX USMCA landed cost
+- `/guides/40oz-insulated-stainless-tumbler-hts-9617-2026-tariff-calculator`: 40oz Insulated Tumbler (HTS 9617.00.30.00) 2026 duty & leak-gasket QC guide
+- `/guides/china-vs-vietnam-2026-us-tariff-landed-cost-comparison`: China vs. Vietnam 2026 US tariff & FOB breakeven math
+- `/guides/china-vs-mexico-usmca-2026-nearshoring-duty-free-calculator`: China vs. Mexico USMCA 0% duty & 0% MPF nearshoring calculator
+- `/guides/section-321-china-hong-kong-de-minimis-closure-2026-survival-guide`: Surviving China/HK Section 321 de minimis closure in 2026
+- `/guides/us-mpf-03464-and-ocean-hmf-0125-2026-customs-fee-formula`: Exact US MPF and Ocean HMF customs fee formulas
+- `/guides/amazon-fba-2026-3-5-percent-fuel-surcharge-and-dim-weight-calculator`: 2026 Amazon FBA 3.5% fuel surcharge & dimensional weight calculator
+- `/guides/amazon-1-to-3-star-review-defect-clustering-factory-rfq-spec`: Converting 1-to-3-star competitor reviews into factory QC specs
+
+## Privacy & Scope Notice
+
+- **Zero-Data-Resale Promise**: Submitted ASINs, factory FOB quotes, and sourcing volumes are never sold, shared, or exposed to competing sellers. Account IDs are stored as salted SHA-256 hashes.
+- **Engineering Tooling Disclaimer**: MarginRadar provides deterministic engineering landed-cost modeling, public HTS duty estimation, and review-defect clustering tooling only. It is not a licensed customs brokerage and does not provide formal customs, tax, or regulatory counsel.

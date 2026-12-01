@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite
+*.sqlite3
+*.sqlite-*
+.DS_Store
+.env
+*.env

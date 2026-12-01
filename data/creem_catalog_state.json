@@ -1,0 +1,36 @@
+{
+  "mode": "live",
+  "skus": {
+    "sku_marginradar_pack_100": {
+      "sku_id": "sku_marginradar_pack_100",
+      "creem_product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+      "checkout_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+      "mode": "live",
+      "billing_type": "onetime",
+      "billing_period": null,
+      "price_cents": 2900,
+      "credits": 100
+    },
+    "sku_marginradar_seller_pro_89": {
+      "sku_id": "sku_marginradar_seller_pro_89",
+      "creem_product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+      "checkout_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+      "mode": "live",
+      "billing_type": "recurring",
+      "billing_period": "every-month",
+      "price_cents": 8900,
+      "credits": 500
+    },
+    "sku_marginradar_agency_1000": {
+      "sku_id": "sku_marginradar_agency_1000",
+      "creem_product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "checkout_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "mode": "live",
+      "billing_type": "onetime",
+      "billing_period": null,
+      "price_cents": 19900,
+      "credits": 1000
+    }
+  },
+  "updated_at_utc": "2026-12-01T16:56:41.109432+00:00"
+}

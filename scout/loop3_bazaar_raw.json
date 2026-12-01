@@ -1,0 +1,1384 @@
+{
+  "entity": "g20_17_crossborder_tariff_sourcing_radar",
+  "recorded_at_utc": "2026-12-01T16:59:42Z",
+  "unix_ts": 1796144557,
+  "total_paid_micros": 0,
+  "total_paid_usd": 0.0,
+  "calls": [
+    {
+      "name": "amazon_product_detail",
+      "card_id": "treg:treg.amazon.product.detail",
+      "idem_key": "g20_17_loop3_amz_detail_v1",
+      "max_price_micros": 50000,
+      "inputs": {
+        "action": "run",
+        "endpoint": "treg.amazon.product.detail",
+        "input": {
+          "asin": "B09C5RG6KV",
+          "country": "us"
+        },
+        "max_upstream_usd": 0.02
+      },
+      "use_returncode": 1,
+      "run_id": "r_b48aaf9bfbf5",
+      "paid_micros": 0,
+      "receipt_sig": "651577ac78641bdb3a42017a9c5f81b2a279ad9a2310cb6c88e8e37e0810f8ba",
+      "use_response": {
+        "ok": false,
+        "status": "fail",
+        "outcome": "fail",
+        "card_id": "treg_wholesale_tool_bridge",
+        "charged_micros": 0,
+        "spend_micros": 0,
+        "paid_micros": 0,
+        "output": {
+          "ok": false,
+          "http_status": 402,
+          "code": "treg_http_402",
+          "endpoint_id": "treg.amazon.product.detail",
+          "treg_call_id": "aa6caba98f504c839f517ce7121a2a9c",
+          "served_by": "",
+          "ignored_filters": [],
+          "error": "crawl4ai.amazon.product.detail would cost ~$0.00135 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg top",
+          "raw": {
+            "detail": {
+              "error": "insufficient_balance",
+              "message": "crawl4ai.amazon.product.detail would cost ~$0.00135 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg topup --auto on --threshold 5 --amount 20\n  or use your own key: treg connections connect --provider crawl4ai",
+              "balance_micro": 140,
+              "estimated_cost_micro": 1350,
+              "topup_url": "/app#billing",
+              "autotopup_enabled": false,
+              "provider": "crawl4ai",
+              "endpoint_id": "crawl4ai.amazon.product.detail",
+              "charged_micro": 0
+            }
+          }
+        },
+        "run_id": "r_b48aaf9bfbf5",
+        "receipt_sig": "651577ac78641bdb3a42017a9c5f81b2a279ad9a2310cb6c88e8e37e0810f8ba",
+        "used_cards": [],
+        "founder_arranged": 0,
+        "bridged_catalog_id": "treg:treg.amazon.product.detail",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "idem_key": "g20_17_loop3_amz_detail_v1"
+      },
+      "receipt_returncode": 1,
+      "receipt_response": {
+        "ok": false,
+        "code": "not_found",
+        "run_id": "r_b48aaf9bfbf5",
+        "error": "run_id 'r_b48aaf9bfbf5' not found"
+      }
+    },
+    {
+      "name": "amazon_search_products",
+      "card_id": "treg:treg.amazon.search.products",
+      "idem_key": "g20_17_loop3_amz_search_v1",
+      "max_price_micros": 50000,
+      "inputs": {
+        "action": "run",
+        "endpoint": "treg.amazon.search.products",
+        "input": {
+          "q": "40oz insulated stainless tumbler",
+          "country": "us"
+        },
+        "max_upstream_usd": 0.02
+      },
+      "use_returncode": 1,
+      "run_id": "r_1a4497c71c45",
+      "paid_micros": 0,
+      "receipt_sig": "fb1ebe7465007bd601b5a3953a52eea71bdc818dbdc8f38e29794db0c475335a",
+      "use_response": {
+        "ok": false,
+        "status": "fail",
+        "outcome": "fail",
+        "card_id": "treg_wholesale_tool_bridge",
+        "charged_micros": 0,
+        "spend_micros": 0,
+        "paid_micros": 0,
+        "output": {
+          "ok": false,
+          "http_status": 402,
+          "code": "treg_http_402",
+          "endpoint_id": "treg.amazon.search.products",
+          "treg_call_id": "921ac55f58af47c78dac703efcfe729e",
+          "served_by": "",
+          "ignored_filters": [],
+          "error": "crawl4ai.amazon.search.products would cost ~$0.0135 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg top",
+          "raw": {
+            "detail": {
+              "error": "insufficient_balance",
+              "message": "crawl4ai.amazon.search.products would cost ~$0.0135 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg topup --auto on --threshold 5 --amount 20\n  or use your own key: treg connections connect --provider crawl4ai",
+              "balance_micro": 140,
+              "estimated_cost_micro": 13500,
+              "topup_url": "/app#billing",
+              "autotopup_enabled": false,
+              "provider": "crawl4ai",
+              "endpoint_id": "crawl4ai.amazon.search.products",
+              "charged_micro": 0
+            }
+          }
+        },
+        "run_id": "r_1a4497c71c45",
+        "receipt_sig": "fb1ebe7465007bd601b5a3953a52eea71bdc818dbdc8f38e29794db0c475335a",
+        "used_cards": [],
+        "founder_arranged": 0,
+        "bridged_catalog_id": "treg:treg.amazon.search.products",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "idem_key": "g20_17_loop3_amz_search_v1"
+      },
+      "receipt_returncode": 1,
+      "receipt_response": {
+        "ok": false,
+        "code": "not_found",
+        "run_id": "r_1a4497c71c45",
+        "error": "run_id 'r_1a4497c71c45' not found"
+      }
+    },
+    {
+      "name": "amazon_product_reviews",
+      "card_id": "treg:crawl4ai.amazon.product.reviews",
+      "idem_key": "g20_17_loop3_amz_reviews_v1",
+      "max_price_micros": 50000,
+      "inputs": {
+        "action": "run",
+        "endpoint": "crawl4ai.amazon.product.reviews",
+        "input": {
+          "product": "B09C5RG6KV",
+          "limit": 10
+        },
+        "max_upstream_usd": 0.01
+      },
+      "use_returncode": 1,
+      "run_id": "r_7d300be8822d",
+      "paid_micros": 0,
+      "receipt_sig": "83dbdee36183ac3626c2ca5ac64d560c637322320884217fc6f31a11fc18bd82",
+      "use_response": {
+        "ok": false,
+        "status": "fail",
+        "outcome": "fail",
+        "card_id": "treg_wholesale_tool_bridge",
+        "charged_micros": 0,
+        "spend_micros": 0,
+        "paid_micros": 0,
+        "output": {
+          "ok": false,
+          "http_status": 402,
+          "code": "treg_http_402",
+          "endpoint_id": "crawl4ai.amazon.product.reviews",
+          "treg_call_id": "a26adcbd15bf459b91c46deb041351c7",
+          "served_by": "",
+          "ignored_filters": [],
+          "error": "crawl4ai.amazon.product.reviews would cost ~$0.00015 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg to",
+          "raw": {
+            "detail": {
+              "error": "insufficient_balance",
+              "message": "crawl4ai.amazon.product.reviews would cost ~$0.00015 on treg's crawl4ai key and this team's balance is $0.00014.\n  add funds:      https://treg.to/app#billing\n  auto top-up:    off — refill automatically instead: treg topup --auto on --threshold 5 --amount 20\n  or use your own key: treg connections connect --provider crawl4ai",
+              "balance_micro": 140,
+              "estimated_cost_micro": 150,
+              "topup_url": "/app#billing",
+              "autotopup_enabled": false,
+              "provider": "crawl4ai",
+              "endpoint_id": "crawl4ai.amazon.product.reviews"
+            }
+          }
+        },
+        "run_id": "r_7d300be8822d",
+        "receipt_sig": "83dbdee36183ac3626c2ca5ac64d560c637322320884217fc6f31a11fc18bd82",
+        "used_cards": [],
+        "founder_arranged": 0,
+        "bridged_catalog_id": "treg:crawl4ai.amazon.product.reviews",
+        "bridge_card_id": "treg_wholesale_tool_bridge",
+        "idem_key": "g20_17_loop3_amz_reviews_v1"
+      },
+      "receipt_returncode": 1,
+      "receipt_response": {
+        "ok": false,
+        "code": "not_found",
+        "run_id": "r_7d300be8822d",
+        "error": "run_id 'r_7d300be8822d' not found"
+      }
+    }
+  ],
+  "updated_at_utc": "2026-12-01T17:02:37Z",
+  "bazaar_treg_bridge_note": "Causal Bazaar treg_wholesale_tool_bridge upstream team wallet had balance_micro=140 (zsh.00014), returning HTTP 402 insufficient_balance (zsh charged). Pivoted cleanly to Causal Bazaar monid_wholesale_tool_bridge (paid receipt) + direct authenticated local treg CLI (.40 balance) for all 3 live Amazon payloads.",
+  "bazaar_monid_live_call": {
+    "name": "monid_amazon_product_detail",
+    "card_id": "monid:apify/delicious_zebu/amazon-product-details-scraper",
+    "idem_key": "g20_17_loop3_monid_amz_detail_v1",
+    "max_price_micros": 20000,
+    "inputs": {
+      "action": "run",
+      "endpoint": "apify/delicious_zebu/amazon-product-details-scraper",
+      "input": {
+        "Params": [
+          "B09C5RG6KV"
+        ]
+      },
+      "max_upstream_usd": 0.02
+    },
+    "use_returncode": 0,
+    "run_id": "r_149c0ac6de39",
+    "paid_micros": 1783,
+    "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949",
+    "use_response": {
+      "ok": true,
+      "status": "ok",
+      "outcome": "ok",
+      "card_id": "monid_wholesale_tool_bridge",
+      "charged_micros": 1783,
+      "spend_micros": 1550,
+      "paid_micros": 1783,
+      "output": {
+        "action": "run",
+        "endpoint_id": "apify/delicious_zebu/amazon-product-details-scraper",
+        "upstream_spend_micros": 1550,
+        "buyer_paid_micros": 1783,
+        "bridge_tier_card_id": "monid_wholesale_tool_bridge",
+        "monid_run_id": "01M8S8VN47SEZ8FBSQHVAXF9E4",
+        "full_result_pub_url": null,
+        "data": [
+          {
+            "search_source": "B09C5RG6KV",
+            "asin": "B09C5RG6KV",
+            "product_url": "https://www.amazon.com/dp/B09C5RG6KV",
+            "title": "Anker 65W Max 3-Port USB C Charger Block, Compact Foldable Phone Charger",
+            "brand_name": "Anker",
+            "brand_page_url": "https://www.amazon.com/stores/Anker/page/D24FDA17-DECF-46BB-AF47-AF4647D2B1F8?lp_asin=B09C5RG6KV&ref_=ast_bln&store_ref=bl_ast_dp_brandlogo_sto",
+            "breadcrumbs": "Cell Phones & Accessories › Accessories › Chargers & Power Adapters › Wall Chargers",
+            "price": "$29.99",
+            "price_value": 29.99,
+            "currency": "USD",
+            "list_price": "",
+            "discount_percent": "",
+            "unit_price": "",
+            "subscribe_save_price": "",
+            "coupon": "",
+            "rating_stars": "4.7",
+            "rating_count": "23077",
+            "rating_distribution": {
+              "5star": "85%",
+              "4star": "8%",
+              "3star": "3%",
+              "2star": "1%",
+              "1star": "3%"
+            },
+            "best_sellers_rank": "#58 in Cell Phones & Accessories #6 in Cell Phone Wall Chargers #8 in Tablet Accessories",
+            "recent_purchases": "10K+ bought in past month",
+            "badge": "Amazon's Choice",
+            "deal_badge": "",
+            "deal_ends_at": "",
+            "default_variant": [
+              "Color: Black"
+            ],
+            "variants": [],
+            "availability": "In Stock",
+            "delivery_date": "Sunday, December 6",
+            "fastest_delivery_date": "Overnight 3 AM - 7 AM",
+            "ships_from": "Amazon",
+            "seller_name": "AnkerDirect",
+            "seller_page_url": "https://www.amazon.com/gp/help/seller/at-a-glance.html/ref=dp_merchant_link?ie=UTF8&seller=A294P4X9EWVXLJ&asin=B09C5RG6KV&ref_=dp_merchant_link&isAmazonFulfilled=1",
+            "returns": "FREE refund/replacement until Jan 31, 2027",
+            "other_sellers": {
+              "text": "New & Used (56) from $19.99 FREE Shipping on orders over $35.00 shipped by Amazon.",
+              "count": 56,
+              "from_price": "$19.99",
+              "url": "https://www.amazon.com/gp/offer-listing/B09C5RG6KV/ref=dp_olp_ALL_mbc?ie=UTF8&condition=ALL"
+            },
+            "images": [
+              "https://m.media-amazon.com/images/I/5164giE9fFL._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/71Mckbirr2L._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/71w6e3NjyIL._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/615IMlOwcLL._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/81FzJ1u+ZkL._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/61GbNqRgdqL._AC_SL1500_.jpg",
+              "https://m.media-amazon.com/images/I/71AFqtl7zUL._AC_SL1500_.jpg"
+            ],
+            "videos": [
+              {
+                "title": "Anker 735 A2667",
+                "duration_seconds": 24,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/7f5a3db5-4ac3-4656-82c3-9131f9e69df1/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0fdb5992d010440e9be44b7c3ab70c2a",
+                "thumbnail": "https://m.media-amazon.com/images/I/41kd5AzX91L.SX522_.jpg",
+                "creator": "",
+                "creator_store_url": "",
+                "creator_type": "Seller"
+              },
+              {
+                "title": "Does this Charger Work on THE GO? Watch and See!",
+                "duration_seconds": 50,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/c649d8f9-86c6-4aae-9579-9907e17fb1b4/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0d4fa7024fab4a0e9dff424e9a4f5c89",
+                "thumbnail": "https://m.media-amazon.com/images/I/A1kH4FgkI4L.png",
+                "creator": "✅Beauty Brushes",
+                "creator_store_url": "https://www.amazon.com/shop/influencer-9f3d11d1",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "Perfect for Traveling: Anker 735 Charger",
+                "duration_seconds": 58,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/99ef8c8c-2a88-4290-a355-33f995bcc087/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/00a092f2fd4e40be98f95d270664b18b",
+                "thumbnail": "https://m.media-amazon.com/images/I/71nkfxstCmL.jpg",
+                "creator": "Live Shopping Community",
+                "creator_store_url": "https://www.amazon.com/shop/influencer-190bf681",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "Compact cute",
+                "duration_seconds": 47,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/038b1e39-cc81-4d41-96bc-ebdae78e6652/embedded.cc.default.vertical.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/07591865db4048608666f13deb8d8f9f",
+                "thumbnail": "https://m.media-amazon.com/images/I/31snrk8sldL.jpg",
+                "creator": "MICHAEL DAVENPORT",
+                "creator_store_url": "",
+                "creator_type": "Customer"
+              },
+              {
+                "title": "One Compact Charger for So Many Devices",
+                "duration_seconds": 136,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/05e6a09e-1bff-4055-81f1-6743f345e653/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/007f2e34d8854b7d9398298ac10bd20e",
+                "thumbnail": "https://m.media-amazon.com/images/I/51TmS-3w5eL.jpg",
+                "creator": "✨✅🔥 Millennial Mom of 5 Reviews 🔥✅✨",
+                "creator_store_url": "https://www.amazon.com/shop/millennialmotheroffivebydeejadeanm.sc.",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "ANKER Charger REAL Unboxing and Test",
+                "duration_seconds": 98,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/88f6a5be-0155-4347-9528-20709299a944/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0aa31f7cf19049c6a181f321b6a3385b",
+                "thumbnail": "https://m.media-amazon.com/images/I/A1XjftEWYoL.png",
+                "creator": "Trauma Titan",
+                "creator_store_url": "https://www.amazon.com/shop/traumatitan",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "ANKER 3port Charger",
+                "duration_seconds": 42,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/1e3620dd-50a7-4d44-ba6b-1b863d9df99c/default.vertical.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0099fa212226403b818eba5a96971af9",
+                "thumbnail": "https://m.media-amazon.com/images/I/91r16TttWlL.jpg",
+                "creator": "Kelli Self",
+                "creator_store_url": "https://www.amazon.com/shop/kelliself",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "Review of Anker 3-Port Charger - GREAT for Travel and Work Venues",
+                "duration_seconds": 57,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/07172f4d-73d4-493d-9abe-c2ea8ea1dbdf/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0a3002d879c1448399d6f7777b6c3803",
+                "thumbnail": "https://m.media-amazon.com/images/I/61FNEHTsYaL.jpg",
+                "creator": "Jodi's Reviews",
+                "creator_store_url": "https://www.amazon.com/shop/jodi.niesley",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "Anker USB C Charger, 735 Charger (Nano II 65W)",
+                "duration_seconds": 398,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/4e12b2ff-dd3e-4d6c-9dd7-2d9d60bad907/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0821d9cc5cf5421b9e1e5cb5b208f62b",
+                "thumbnail": "https://m.media-amazon.com/images/I/51FCck+eX-L.jpg",
+                "creator": "Mathew Ignash",
+                "creator_store_url": "https://www.amazon.com/shop/retrorobotradio",
+                "creator_type": "Influencer"
+              },
+              {
+                "title": "High quality Chargers",
+                "duration_seconds": 11,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/eaae5b85-c869-4912-b14e-cb878fc30787/default.vertical.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0f39e48593c148de9683117e8049ac53",
+                "thumbnail": "https://m.media-amazon.com/images/I/41VCOZif89L.jpg",
+                "creator": "Senol B",
+                "creator_store_url": "",
+                "creator_type": "Customer"
+              },
+              {
+                "title": "Charging test, see in 5 min how many %?! Worth it?",
+                "duration_seconds": 72,
+                "url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/f3b60cd9-dfd2-4058-8714-00e7a6ce051e/default.jobtemplate.hls.m3u8",
+                "video_page_url": "https://www.amazon.com/vdp/0eca07c88f16463ba6966948248fe5b4",
+                "thumbnail": "https://m.media-amazon.com/images/I/81HH7Xhop5L.png",
+                "creator": "Aba's family reviews⭐",
+                "creator_store_url": "https://www.amazon.com/shop/sargydym_brand",
+                "creator_type": "Influencer"
+              }
+            ],
+            "about_item": "the Only Charger You Need: Say goodbye to your old chargers. Anker 735 Charger (Nano II 65W) has the power you need to fast charge your phone, tablet, and USB-C notebook from a single charger.   High-Speed Charging: Connect a single device to get a 65W max charge—that’s enough to power up a 2020 MacBook Pro 13″ at full speed. And when you connect three devices, power will be distributed efficiently between ports to ensure you get the best charge.   Compact Design: Power up to 3 devices with a charger that’s roughly the size of an AirPods Pro case.   Powered by GaN II Technology: With a 100% increase in operating frequency, an innovative stacked design, and an upgraded circuit board structure, GaN II technology makes our latest charger smaller without sacrificing a drop of power.   What You Get: Anker 735 Charger (Nano II 65W) / PowerPort III 3-Port 65W Pod, welcome guide, our worry-free 18-month warranty, and friendly customer service.",
+            "product_information": {
+              "Connector Type": "USB Type C, USB Type A",
+              "Compatible Devices": "Laptops, Smartwatches, Tablets",
+              "Compatible Phone Models": "iPhone 18 Pro / 17 / 17 Pro / 17 Pro Max / 16 / 16 Pro / 15 / 15 Pro / 14 / 14 Plus / 14 Pro / 14 Pro Max / 13 mini / 13 / 13 Pro / 13 Pro Max / 12 mini / 12 / 12 Pro / 12 Pro Max / SE (2nd Gen)",
+              "Special Features": "Fast Charging, Retractable Plug",
+              "Input Voltage": "240 volts",
+              "Amperage": "3 A",
+              "Total Usb Ports": "3",
+              "Wattage": "65 watts",
+              "Output Current": "3 A",
+              "Output Voltage": "5 volts",
+              "Power Source": "Corded Electric",
+              "Current Rating": "1 A",
+              "Frequency Range": "50-60 Hz",
+              "Main Power Connector Type": "2 Pin",
+              "Power Plug": "Type A - 2 pin (North American)",
+              "Compatible Cellular Phone Models": "Apple iPhone 16, Samsung Galaxy S20",
+              "Voltage": "28 volts",
+              "Connectivity Technology": "USB",
+              "Specification Met": "FCC, CE, UL",
+              "Brand": "Anker",
+              "Built-In Media": "PowerPort III 3-Port 65W Pod, welcome guide",
+              "Model Number": "A2667111",
+              "Customer Package Type": "Non-FFP",
+              "Mfr Part Number": "A2667111",
+              "Manufacturer": "Anker",
+              "UPC": "194644081065",
+              "Item Type Name": "CHARGING ADAPTER",
+              "Warranty Description": "18-month",
+              "ASIN": "B09C5RG6KV",
+              "Number of Items": "1",
+              "Item Weight": "4.9 ounces",
+              "Unit Count": "1 Count",
+              "Color": "Black",
+              "Enclosure Material": "Plastic",
+              "Included Components": "PowerPort III 3-Port 65W Pod, welcome guide",
+              "Special Feature": "Fast Charging, Retractable Plug",
+              "Total USB Ports": "3"
+            },
+            "model_number": "A2667111",
+            "manufacturer": "Anker",
+            "whats_in_the_box": [
+              "PowerPort III 3-Port 65W Pod, welcome guide"
+            ],
+            "important_information": {},
+            "product_description": "Model Number: A2667",
+            "manufacturer_description": "High-Speed Charging for Notebooks\nConnect to either 65W USB-C port to charge flagship notebooks including MacBook Air 2020, MacBook Pro 13'', Dell XPS 13 9380, ThinkPad X390, and more at high speed.\nCharge Up to 3 Devices Simultaneously\nWhen you connect 3 devices, the top USB-C port can output 40W, the second USB-C port can output 12W, and the USB-A port can also output 12W. That gives you the power you need to charge your notebook, your tablet, and your phone all at the same time.\nSuperior Safety\nConforms to the latest IEC 62368-1 safety standard, so you can rest easy while charging your devices.\nmodel number A2667\nInput 100-240V~ 1.8A 50-60Hz\nOutput Single Port: USB-C 1 (65W Max) / USB-C 2 (65W Max) / USB-A (22.5W Max)\nOutput Dual Port: USB-C 1 + USB-C 2 (45W Max + 20W Max) / USB-C 1 + USB-A (40W Max + 22.5W) / USB-C 2 + USB-A (12W Max + 12W Max)\nOutput Triple Port: USB-C 1 (40W Max), USB-C 2 (12W Max), USB-A (12W Max)\nDimensions 1.50 in × 1.15 in × 2.60 in (38.26 mm × 29.12 mm × 66.10 mm)\nNote 1 Use a USB-C to Lightning cable for Lightning devices and use a USB-C to USB-C cable for USB-C devices (cables sold separately).\nNote 2 Charge your Apple Watch first when charging multiple devices. If the watch charger is connected to the USB-A port without an Apple Watch connected, unplug and reconnect it before charging.\nNote 3 Supports Super Fast Charging for S22 Ultra but does not support 45W Super Fast Charging 2.0.\nNote 4 Please be informed that 735 Charger (Nano II 65W) is a wall adapter and not a portable battery.",
+            "customer_review_summary": "Customers find the charger reliable and appreciate its fast charging capabilities, with the ability to charge MacBook, iPhone, and Apple Watch simultaneously. They praise its compact size, being smaller than traditional laptop chargers, and consider it a great travel companion with multiple USB ports, including a mix of USB-C and USB-A outputs. While some customers consider it worth the price, others feel it's not worth the cost.",
+            "customer_review_aspects": [
+              {
+                "aspect": "Quality",
+                "mentions": 2409,
+                "positive": 2153,
+                "negative": 256,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Reliability",
+                "mentions": 1799,
+                "positive": 1278,
+                "negative": 521,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Charging speed",
+                "mentions": 1409,
+                "positive": 1035,
+                "negative": 374,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Charging capability",
+                "mentions": 756,
+                "positive": 534,
+                "negative": 222,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Compact size",
+                "mentions": 639,
+                "positive": 583,
+                "negative": 56,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Portability",
+                "mentions": 568,
+                "positive": 537,
+                "negative": 31,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Ports",
+                "mentions": 525,
+                "positive": 477,
+                "negative": 48,
+                "sentiment": "positive"
+              },
+              {
+                "aspect": "Value for money",
+                "mentions": 633,
+                "positive": 410,
+                "negative": 223,
+                "sentiment": "mixed"
+              }
+            ],
+            "top_reviews": [],
+            "scrape_time": "2026-12-02 01:01"
+          }
+        ]
+      },
+      "run_id": "r_149c0ac6de39",
+      "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949",
+      "used_cards": [],
+      "founder_arranged": 0,
+      "bridged_catalog_id": "monid:apify/delicious_zebu/amazon-product-details-scraper",
+      "bridge_card_id": "monid_wholesale_tool_bridge",
+      "idem_key": "g20_17_loop3_monid_amz_detail_v1"
+    },
+    "receipt_returncode": 0,
+    "receipt_response": {
+      "ok": true,
+      "run_id": "r_149c0ac6de39",
+      "card_id": "monid_wholesale_tool_bridge",
+      "outcome": "ok",
+      "reconciliation_required": false,
+      "reconciliation_spec": "- action='search'：返回匹配的商业工具列表 endpoints[]，每项含精确 endpoint_id、method、description、estimated_price_usd、within_0_05_cap、health_status 及完整 input_schema 与可直接粘贴的 run_call_template。\n- action='run'：返回 {action, endpoint_id, upstream_spend_micros, monid_run_id, data} 外部接口真实响应。\n承诺终点：search 动作实时联查商业目录与各端点 Schema 完毕；run 动作在完成单价 <= $0.05 硬上限核验后代付调通目标端点并返回 HTTP 2xx 真实业务数据。\n超时对账：若 action='run' 因慢速外部接口返回 outcome='unknown'，严禁盲换 idem_key 重发！请先用原 idem_key 重放，或传 {\"action\": \"check_run\", \"monid_run_id\": \"...\"} 免费核对 Monid 运行终态。",
+      "spend_micros": 1550,
+      "paid_micros": 1783,
+      "did": "executed apify/delicious_zebu/amazon-product-details-scraper via Monid wholesale bridge (upstream spend=1550 micros, buyer paid=1783 micros)",
+      "pitfall_note": "",
+      "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949",
+      "created_at": "2026-12-01T17:01:24Z",
+      "pitfall_memos": [
+        {
+          "run_id": "r_402a06bab31a",
+          "outcome": "ok",
+          "pitfall_note": "r_ba6210d73fd5（$0 search google_finance 拿到精确 body.keyword Schema）后，r_0c981b615846 调 dataforseo/serp/google-finance-quote 成功取回 USD/CNY=6.67065 及 PBOC 中间价资讯（上游实耗 $0.002）。提示：该端点耗时约 6-8s 且返回含大盘+曲线数组，外层建议传 timeout_sec>=40 并从 item_types='google_finance_quote' 里取 quote.price。",
+          "created_at": "2026-11-13T04:14:20Z"
+        }
+      ],
+      "post_hoc_marks": []
+    }
+  },
+  "direct_treg_live_calls": [
+    {
+      "name": "treg_amazon_product_detail",
+      "returncode": 0,
+      "call_id": "f15250d2f8814ec485ff4c5a4aa4ab48",
+      "http_status": 200,
+      "charged_micro": 1350,
+      "response": {
+        "result": {
+          "output": {
+            "product": {
+              "asin": "B09C5RG6KV",
+              "availability": "In Stock",
+              "brand": null,
+              "bullets": [
+                "the Only Charger You Need: Say goodbye to your old chargers. Anker 735 Charger (Nano II 65W) has the power you need to fast charge your phone, tablet, and USB-C notebook from a single charger.",
+                "High-Speed Charging: Connect a single device to get a 65W max charge—that’s enough to power up a 2020 MacBook Pro 13″ at full speed. And when you connect three devices, power will be distributed efficiently between ports to ensure you get the best charge.",
+                "Compact Design: Power up to 3 devices with a charger that’s roughly the size of an AirPods Pro case.",
+                "Powered by GaN II Technology: With a 100% increase in operating frequency, an innovative stacked design, and an upgraded circuit board structure, GaN II technology makes our latest charger smaller without sacrificing a drop of power.",
+                "What You Get: Anker 735 Charger (Nano II 65W) / PowerPort III 3-Port 65W Pod, welcome guide, our worry-free 18-month warranty, and friendly customer service."
+              ],
+              "image": "https://m.media-amazon.com/images/I/5164giE9fFL._AC_SY300_SX300_QL70_ML2_.jpg",
+              "price": "$29.99",
+              "rating": 4.7,
+              "reviews": 23077,
+              "title": "Anker 65W Max 3-Port USB C Charger Block, Compact Foldable Phone Charger",
+              "url": "https://www.amazon.com/dp/B09C5RG6KV"
+            }
+          },
+          "raw": {
+            "meta": {
+              "blocked": [],
+              "elapsed_ms": 5650,
+              "from_cache": false,
+              "llm_calls": 0,
+              "pages_fetched": 1,
+              "partial": false,
+              "warnings": [
+                "module: step module: 2 null fields across 1 items",
+                "module: amazon-product: B09C5RG6KV · Anker 65W Max 3-Port USB C Charger Block, Compact Foldable Phone Charger"
+              ]
+            },
+            "recipe": "amazon-product",
+            "rows": [
+              {
+                "asin": "B09C5RG6KV",
+                "availability": "In Stock",
+                "brand": null,
+                "bullets": [
+                  "the Only Charger You Need: Say goodbye to your old chargers. Anker 735 Charger (Nano II 65W) has the power you need to fast charge your phone, tablet, and USB-C notebook from a single charger.",
+                  "High-Speed Charging: Connect a single device to get a 65W max charge—that’s enough to power up a 2020 MacBook Pro 13″ at full speed. And when you connect three devices, power will be distributed efficiently between ports to ensure you get the best charge.",
+                  "Compact Design: Power up to 3 devices with a charger that’s roughly the size of an AirPods Pro case.",
+                  "Powered by GaN II Technology: With a 100% increase in operating frequency, an innovative stacked design, and an upgraded circuit board structure, GaN II technology makes our latest charger smaller without sacrificing a drop of power.",
+                  "What You Get: Anker 735 Charger (Nano II 65W) / PowerPort III 3-Port 65W Pod, welcome guide, our worry-free 18-month warranty, and friendly customer service."
+                ],
+                "image": "https://m.media-amazon.com/images/I/5164giE9fFL._AC_SY300_SX300_QL70_ML2_.jpg",
+                "price": "$29.99",
+                "rating": 4.7,
+                "reviews": 23077,
+                "title": "Anker 65W Max 3-Port USB C Charger Block, Compact Foldable Phone Charger",
+                "url": "https://www.amazon.com/dp/B09C5RG6KV"
+              }
+            ],
+            "usage": {
+              "boxes": [
+                "gate",
+                "crawl"
+              ],
+              "cache": "miss",
+              "engine": "recipe",
+              "lines": [
+                {
+                  "about": "the call",
+                  "boxes": [
+                    "gate"
+                  ],
+                  "cache": "miss",
+                  "call": "recipes",
+                  "engine": "gate",
+                  "units": 1
+                },
+                {
+                  "cache": "miss",
+                  "call": "scrape",
+                  "engine": "browser-light",
+                  "units": 1,
+                  "url": "https://www.amazon.com/dp/B09C5RG6KV"
+                }
+              ],
+              "remaining_before": {
+                "concurrent": 1412,
+                "requests": 1779,
+                "search": 2506
+              },
+              "units": 2
+            },
+            "version": 5
+          },
+          "_treg": {
+            "served_by": "crawl4ai.amazon.product.detail",
+            "provider": "crawl4ai",
+            "tier": "platform",
+            "outcome": "hit",
+            "tried": [
+              {
+                "endpoint_id": "crawl4ai.amazon.product.detail",
+                "provider": "crawl4ai",
+                "outcome": "hit",
+                "status": 200,
+                "charged_micro": 1350
+              }
+            ],
+            "charged_micro": 1350
+          }
+        },
+        "_treg": {
+          "http_status": 200,
+          "call_id": "f15250d2f8814ec485ff4c5a4aa4ab48",
+          "charged_micro": 1350,
+          "hint": "review"
+        }
+      }
+    },
+    {
+      "name": "treg_amazon_search_products",
+      "returncode": 0,
+      "call_id": "8a0f598eb070450a9aa1d7b49a33a0e3",
+      "http_status": 200,
+      "charged_micro": 13500,
+      "response": {
+        "result": {
+          "output": {
+            "products": [
+              {
+                "asin": "B0CP9Z1S51",
+                "image": "https://m.media-amazon.com/images/I/51M9tu3lpIL._AC_UL320_.jpg",
+                "price": "$45.00",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Black 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Z1S51"
+              },
+              {
+                "asin": "B0GJFWDPG4",
+                "image": "https://m.media-amazon.com/images/I/71xpPT4+4OL._AC_UL320_.jpg",
+                "price": "$15.99",
+                "rating": 4.4,
+                "reviews": 478,
+                "sponsored": false,
+                "title": "Hogg Big Swig 40oz Tumbler with Handle - Purple, 40 oz Tumbler with Handle, Cute Water Bottle, 40 oz Cup, No Spill Cups, Insulated Travel Mug, Stainless Steel Bottle",
+                "url": "https://www.amazon.com/Hogg-Swig-Tumbler-Handle-Straw/dp/B0GJFWDPG4"
+              },
+              {
+                "asin": "B0CP9Z56SW",
+                "image": "https://m.media-amazon.com/images/I/41ryNvEnNCL._AC_UL320_.jpg",
+                "price": "$44.99",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Rose Quartz 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Z56SW"
+              },
+              {
+                "asin": "B0DDXMZKXT",
+                "image": "https://m.media-amazon.com/images/I/71OnYxV3IBL._AC_UL320_.jpg",
+                "price": "$14.99",
+                "rating": 4.4,
+                "reviews": 1036,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Lids and Straws, Stainless Steel Insulated Coffee Tumbler, Double Wall Vacuum Insulated Travel Mug Cup, Leakproof Thermal Coffee Cup for Hot and Cold Drinks (Silver)",
+                "url": "https://www.amazon.com/GUDEMAO-Tumbler-Stainless-Insulated-Leakproof/dp/B0DDXMZKXT"
+              },
+              {
+                "asin": "B0D765YR39",
+                "image": "https://m.media-amazon.com/images/I/61DdFwKGIpL._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Rose Quartz)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D765YR39"
+              },
+              {
+                "asin": "B0D76368QD",
+                "image": "https://m.media-amazon.com/images/I/617y5B0MLPL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Purple)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D76368QD"
+              },
+              {
+                "asin": "B0CRB52LWN",
+                "image": "https://m.media-amazon.com/images/I/516vKlvZ81L._AC_UL320_.jpg",
+                "price": "$20.89",
+                "rating": 4.5,
+                "reviews": 2894,
+                "sponsored": false,
+                "title": "POWCAN 40 oz Tumbler with Handle, 2-in-1 Straw and Sip Lid, Leakproof, Dishwasher Safe, Insulated Stainless Steel Travel Coffee Mug, Keeps Cold for 34 Hours, Fits in Car Cup Holder (Midnight)",
+                "url": "https://www.amazon.com/POWCAN-Leakproof-Dishwasher-Insulated-Stainless/dp/B0CRB52LWN"
+              },
+              {
+                "asin": "B0C768WC78",
+                "image": "https://m.media-amazon.com/images/I/61K2KFLTYNL._AC_UL320_.jpg",
+                "price": "$23.99",
+                "rating": 4.6,
+                "reviews": 21672,
+                "sponsored": false,
+                "title": "HydroJug Traveler 40oz, Insulated Water Bottle with Handle, Sage",
+                "url": "https://www.amazon.com/HydroJug-Traveler-Resistant-Bottle-Reusable-Insulated/dp/B0C768WC78"
+              },
+              {
+                "asin": "B0CJZW65R3",
+                "image": "https://m.media-amazon.com/images/I/41fVlf8ZJyL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Ash",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CJZW65R3"
+              },
+              {
+                "asin": "B0C354MZR6",
+                "image": "https://m.media-amazon.com/images/I/61kz7napBQL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.7,
+                "reviews": 11831,
+                "sponsored": false,
+                "title": "Hydro Flask Travel Tumbler with Handle, Lid and Straw - Insulated Stainless Steel in 40 Oz Black",
+                "url": "https://www.amazon.com/Hydro-Flask-Around-Travel-Tumbler/dp/B0C354MZR6"
+              },
+              {
+                "asin": "B0C4TFBC8D",
+                "image": "https://m.media-amazon.com/images/I/61yqQ2WPaiL._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.4,
+                "reviews": 4833,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle, Insulated Tumblers with Lid and Straw",
+                "url": "https://www.amazon.com/EALGRO-Tumbler-Insulated-Tumblers-Stainless/dp/B0C4TFBC8D"
+              },
+              {
+                "asin": "B0G7GB3K5Y",
+                "image": "https://m.media-amazon.com/images/I/419Bf5fbw6L._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.6,
+                "reviews": 857,
+                "sponsored": false,
+                "title": "SANDJEST Stainless Steel Insulated Tumbler with Handle 40oz With Lid and Straw, Coffee Travel Cup for Men Women Friends Family, Gifts for Christmas Birthday (Navy)",
+                "url": "https://www.amazon.com/SANDJEST-Stainless-Insulated-Christmas-Birthday/dp/B0G7GB3K5Y"
+              },
+              {
+                "asin": "B0CP9Y3152",
+                "image": "https://m.media-amazon.com/images/I/51yX2s-X29L._AC_UL320_.jpg",
+                "price": "$42.44",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Cream 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Y3152"
+              },
+              {
+                "asin": "B08GTRNDX3",
+                "image": "https://m.media-amazon.com/images/I/71+C66qswvL._AC_UL320_.jpg",
+                "price": "$28.99",
+                "rating": 4.6,
+                "reviews": 81819,
+                "sponsored": false,
+                "title": "Beast 40 oz Tumbler Stainless Steel Vacuum Insulated Coffee Ice Cup Double Wall Travel Flask (Stainless Steel)",
+                "url": "https://www.amazon.com/Stainless-Steel-Tumbler-Insulated-Greens/dp/B08GTRNDX3"
+              },
+              {
+                "asin": "B0BHBP1X1B",
+                "image": "https://m.media-amazon.com/images/I/41XQiDSIDWL._AC_UL320_.jpg",
+                "price": "$19.99",
+                "rating": 4.7,
+                "reviews": 47924,
+                "sponsored": false,
+                "title": "Simple Modern Tumbler with Handle and Straw | 40oz | Beige",
+                "url": "https://www.amazon.com/Simple-Modern-Tumbler-Handle-Insulated/dp/B0BHBP1X1B"
+              },
+              {
+                "asin": "B0DR9Q1Q6L",
+                "image": "https://m.media-amazon.com/images/I/51A24K4UYnL._AC_UL320_.jpg",
+                "price": "$45.00",
+                "rating": 4.7,
+                "reviews": 76501,
+                "sponsored": false,
+                "title": "STANLEY IceFlow 2.0 Flip Straw Tumbler, 40 oz, Black 2.0",
+                "url": "https://www.amazon.com/STANLEY-Resistant-Insulated-Stainless-BPA-Free/dp/B0DR9Q1Q6L"
+              },
+              {
+                "asin": "B0CGXBHXN7",
+                "image": "https://m.media-amazon.com/images/I/61ogk8qRYkL._AC_UL320_.jpg",
+                "price": "$13.26",
+                "rating": 4.6,
+                "reviews": 8520,
+                "sponsored": false,
+                "title": "BJPKPK 40 oz Insulated Tumbler with Handle & Straw, Stainless Steel",
+                "url": "https://www.amazon.com/BJPKPK-Stainless-Insulated-Tumblers-Turquoise/dp/B0CGXBHXN7"
+              },
+              {
+                "asin": "B0DJ2DLZZK",
+                "image": "https://m.media-amazon.com/images/I/71a6+xce-KL._AC_UL320_.jpg",
+                "price": "$15.99",
+                "rating": 4.6,
+                "reviews": 877,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Straw Double Wall Vacuum Insulated Tumbler Cup,Navy Blue",
+                "url": "https://www.amazon.com/FristChoice-Tumbler-Insulated-Stainless-Leak-proof/dp/B0DJ2DLZZK"
+              },
+              {
+                "asin": "B0GLNW7VQJ",
+                "image": "https://m.media-amazon.com/images/I/61T0ZVS7D0L._AC_UL320_.jpg",
+                "price": "$17.72",
+                "rating": 4.4,
+                "reviews": 443,
+                "sponsored": false,
+                "title": "YOME DetaClean 40oz Light Purple Tumbler with Handle and Flip Straw for Women | 100% Disassemblable Lid | Stainless Steel Insulated Water Bottle | 100% Leak Proof | Keeps Drinks Cold",
+                "url": "https://www.amazon.com/YOME-DetaClean-Disassemblable-Stainless-Insulated/dp/B0GLNW7VQJ"
+              },
+              {
+                "asin": "B0D75XRBBG",
+                "image": "https://m.media-amazon.com/images/I/61+ztI7A+SL._AC_UL320_.jpg",
+                "price": "$13.99",
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Gloss Pink)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D75XRBBG"
+              }
+            ],
+            "count": 20
+          },
+          "raw": {
+            "meta": {
+              "blocked": [],
+              "elapsed_ms": 3991,
+              "from_cache": false,
+              "llm_calls": 0,
+              "pages_fetched": 1,
+              "partial": false,
+              "warnings": [
+                "module: step module: 71 null fields across 48 items",
+                "module: amazon-search: '40oz insulated stainless tumbler' on www.amazon.com page 1 · 20 products"
+              ]
+            },
+            "recipe": "amazon-search",
+            "rows": [
+              {
+                "asin": "B0CP9Z1S51",
+                "image": "https://m.media-amazon.com/images/I/51M9tu3lpIL._AC_UL320_.jpg",
+                "price": "$45.00",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Black 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Z1S51"
+              },
+              {
+                "asin": "B0GJFWDPG4",
+                "image": "https://m.media-amazon.com/images/I/71xpPT4+4OL._AC_UL320_.jpg",
+                "price": "$15.99",
+                "rating": 4.4,
+                "reviews": 478,
+                "sponsored": false,
+                "title": "Hogg Big Swig 40oz Tumbler with Handle - Purple, 40 oz Tumbler with Handle, Cute Water Bottle, 40 oz Cup, No Spill Cups, Insulated Travel Mug, Stainless Steel Bottle",
+                "url": "https://www.amazon.com/Hogg-Swig-Tumbler-Handle-Straw/dp/B0GJFWDPG4"
+              },
+              {
+                "asin": "B0CP9Z56SW",
+                "image": "https://m.media-amazon.com/images/I/41ryNvEnNCL._AC_UL320_.jpg",
+                "price": "$44.99",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Rose Quartz 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Z56SW"
+              },
+              {
+                "asin": "B0DDXMZKXT",
+                "image": "https://m.media-amazon.com/images/I/71OnYxV3IBL._AC_UL320_.jpg",
+                "price": "$14.99",
+                "rating": 4.4,
+                "reviews": 1036,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Lids and Straws, Stainless Steel Insulated Coffee Tumbler, Double Wall Vacuum Insulated Travel Mug Cup, Leakproof Thermal Coffee Cup for Hot and Cold Drinks (Silver)",
+                "url": "https://www.amazon.com/GUDEMAO-Tumbler-Stainless-Insulated-Leakproof/dp/B0DDXMZKXT"
+              },
+              {
+                "asin": "B0D765YR39",
+                "image": "https://m.media-amazon.com/images/I/61DdFwKGIpL._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Rose Quartz)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D765YR39"
+              },
+              {
+                "asin": "B0D76368QD",
+                "image": "https://m.media-amazon.com/images/I/617y5B0MLPL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Purple)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D76368QD"
+              },
+              {
+                "asin": "B0CRB52LWN",
+                "image": "https://m.media-amazon.com/images/I/516vKlvZ81L._AC_UL320_.jpg",
+                "price": "$20.89",
+                "rating": 4.5,
+                "reviews": 2894,
+                "sponsored": false,
+                "title": "POWCAN 40 oz Tumbler with Handle, 2-in-1 Straw and Sip Lid, Leakproof, Dishwasher Safe, Insulated Stainless Steel Travel Coffee Mug, Keeps Cold for 34 Hours, Fits in Car Cup Holder (Midnight)",
+                "url": "https://www.amazon.com/POWCAN-Leakproof-Dishwasher-Insulated-Stainless/dp/B0CRB52LWN"
+              },
+              {
+                "asin": "B0C768WC78",
+                "image": "https://m.media-amazon.com/images/I/61K2KFLTYNL._AC_UL320_.jpg",
+                "price": "$23.99",
+                "rating": 4.6,
+                "reviews": 21672,
+                "sponsored": false,
+                "title": "HydroJug Traveler 40oz, Insulated Water Bottle with Handle, Sage",
+                "url": "https://www.amazon.com/HydroJug-Traveler-Resistant-Bottle-Reusable-Insulated/dp/B0C768WC78"
+              },
+              {
+                "asin": "B0CJZW65R3",
+                "image": "https://m.media-amazon.com/images/I/41fVlf8ZJyL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Ash",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CJZW65R3"
+              },
+              {
+                "asin": "B0C354MZR6",
+                "image": "https://m.media-amazon.com/images/I/61kz7napBQL._AC_UL320_.jpg",
+                "price": null,
+                "rating": 4.7,
+                "reviews": 11831,
+                "sponsored": false,
+                "title": "Hydro Flask Travel Tumbler with Handle, Lid and Straw - Insulated Stainless Steel in 40 Oz Black",
+                "url": "https://www.amazon.com/Hydro-Flask-Around-Travel-Tumbler/dp/B0C354MZR6"
+              },
+              {
+                "asin": "B0C4TFBC8D",
+                "image": "https://m.media-amazon.com/images/I/61yqQ2WPaiL._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.4,
+                "reviews": 4833,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle, Insulated Tumblers with Lid and Straw",
+                "url": "https://www.amazon.com/EALGRO-Tumbler-Insulated-Tumblers-Stainless/dp/B0C4TFBC8D"
+              },
+              {
+                "asin": "B0G7GB3K5Y",
+                "image": "https://m.media-amazon.com/images/I/419Bf5fbw6L._AC_UL320_.jpg",
+                "price": "$16.99",
+                "rating": 4.6,
+                "reviews": 857,
+                "sponsored": false,
+                "title": "SANDJEST Stainless Steel Insulated Tumbler with Handle 40oz With Lid and Straw, Coffee Travel Cup for Men Women Friends Family, Gifts for Christmas Birthday (Navy)",
+                "url": "https://www.amazon.com/SANDJEST-Stainless-Insulated-Christmas-Birthday/dp/B0G7GB3K5Y"
+              },
+              {
+                "asin": "B0CP9Y3152",
+                "image": "https://m.media-amazon.com/images/I/51yX2s-X29L._AC_UL320_.jpg",
+                "price": "$42.44",
+                "rating": 4.7,
+                "reviews": 208435,
+                "sponsored": false,
+                "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Cream 2.0",
+                "url": "https://www.amazon.com/STANLEY-3-Position-Compatible-Insulated-Stainless/dp/B0CP9Y3152"
+              },
+              {
+                "asin": "B08GTRNDX3",
+                "image": "https://m.media-amazon.com/images/I/71+C66qswvL._AC_UL320_.jpg",
+                "price": "$28.99",
+                "rating": 4.6,
+                "reviews": 81819,
+                "sponsored": false,
+                "title": "Beast 40 oz Tumbler Stainless Steel Vacuum Insulated Coffee Ice Cup Double Wall Travel Flask (Stainless Steel)",
+                "url": "https://www.amazon.com/Stainless-Steel-Tumbler-Insulated-Greens/dp/B08GTRNDX3"
+              },
+              {
+                "asin": "B0BHBP1X1B",
+                "image": "https://m.media-amazon.com/images/I/41XQiDSIDWL._AC_UL320_.jpg",
+                "price": "$19.99",
+                "rating": 4.7,
+                "reviews": 47924,
+                "sponsored": false,
+                "title": "Simple Modern Tumbler with Handle and Straw | 40oz | Beige",
+                "url": "https://www.amazon.com/Simple-Modern-Tumbler-Handle-Insulated/dp/B0BHBP1X1B"
+              },
+              {
+                "asin": "B0DR9Q1Q6L",
+                "image": "https://m.media-amazon.com/images/I/51A24K4UYnL._AC_UL320_.jpg",
+                "price": "$45.00",
+                "rating": 4.7,
+                "reviews": 76501,
+                "sponsored": false,
+                "title": "STANLEY IceFlow 2.0 Flip Straw Tumbler, 40 oz, Black 2.0",
+                "url": "https://www.amazon.com/STANLEY-Resistant-Insulated-Stainless-BPA-Free/dp/B0DR9Q1Q6L"
+              },
+              {
+                "asin": "B0CGXBHXN7",
+                "image": "https://m.media-amazon.com/images/I/61ogk8qRYkL._AC_UL320_.jpg",
+                "price": "$13.26",
+                "rating": 4.6,
+                "reviews": 8520,
+                "sponsored": false,
+                "title": "BJPKPK 40 oz Insulated Tumbler with Handle & Straw, Stainless Steel",
+                "url": "https://www.amazon.com/BJPKPK-Stainless-Insulated-Tumblers-Turquoise/dp/B0CGXBHXN7"
+              },
+              {
+                "asin": "B0DJ2DLZZK",
+                "image": "https://m.media-amazon.com/images/I/71a6+xce-KL._AC_UL320_.jpg",
+                "price": "$15.99",
+                "rating": 4.6,
+                "reviews": 877,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Straw Double Wall Vacuum Insulated Tumbler Cup,Navy Blue",
+                "url": "https://www.amazon.com/FristChoice-Tumbler-Insulated-Stainless-Leak-proof/dp/B0DJ2DLZZK"
+              },
+              {
+                "asin": "B0GLNW7VQJ",
+                "image": "https://m.media-amazon.com/images/I/61T0ZVS7D0L._AC_UL320_.jpg",
+                "price": "$17.72",
+                "rating": 4.4,
+                "reviews": 443,
+                "sponsored": false,
+                "title": "YOME DetaClean 40oz Light Purple Tumbler with Handle and Flip Straw for Women | 100% Disassemblable Lid | Stainless Steel Insulated Water Bottle | 100% Leak Proof | Keeps Drinks Cold",
+                "url": "https://www.amazon.com/YOME-DetaClean-Disassemblable-Stainless-Insulated/dp/B0GLNW7VQJ"
+              },
+              {
+                "asin": "B0D75XRBBG",
+                "image": "https://m.media-amazon.com/images/I/61+ztI7A+SL._AC_UL320_.jpg",
+                "price": "$13.99",
+                "rating": 4.6,
+                "reviews": 3625,
+                "sponsored": false,
+                "title": "40 oz Tumbler with Handle,Tumbler with Lid and Straw,Double Wall Insulated Cup Stainless Steel Travel Mug(Cold for 34 Hours),Water Bottle for Iced Tea,Coffee,Cold Beverages(Gloss Pink)",
+                "url": "https://www.amazon.com/WATERSY-Tumbler-Insulated-Stainless-Beverages/dp/B0D75XRBBG"
+              }
+            ],
+            "usage": {
+              "boxes": [
+                "gate",
+                "crawl"
+              ],
+              "cache": "miss",
+              "engine": "recipe",
+              "lines": [
+                {
+                  "about": "the call",
+                  "boxes": [
+                    "gate"
+                  ],
+                  "cache": "miss",
+                  "call": "recipes",
+                  "engine": "gate",
+                  "units": 1
+                },
+                {
+                  "cache": "miss",
+                  "call": "scrape",
+                  "engine": "browser-light",
+                  "units": 1,
+                  "url": "https://www.amazon.com/s?k=40oz+insulated+stainless+tumbler"
+                }
+              ],
+              "remaining_before": {
+                "concurrent": 1414,
+                "requests": 1687,
+                "search": 2896
+              },
+              "units": 2
+            },
+            "version": 1
+          },
+          "_treg": {
+            "served_by": "crawl4ai.amazon.search.products",
+            "provider": "crawl4ai",
+            "tier": "platform",
+            "outcome": "hit",
+            "tried": [
+              {
+                "endpoint_id": "crawl4ai.amazon.search.products",
+                "provider": "crawl4ai",
+                "outcome": "hit",
+                "status": 200,
+                "charged_micro": 13500
+              }
+            ],
+            "charged_micro": 13500
+          }
+        },
+        "_treg": {
+          "http_status": 200,
+          "call_id": "8a0f598eb070450a9aa1d7b49a33a0e3",
+          "charged_micro": 13500,
+          "hint": "review"
+        }
+      }
+    },
+    {
+      "name": "treg_amazon_product_reviews",
+      "returncode": 0,
+      "call_id": "585d04ed5aa04df09baa0a9edd73ef68",
+      "http_status": 200,
+      "charged_micro": 150,
+      "response": {
+        "result": {
+          "meta": {
+            "blocked": [],
+            "elapsed_ms": 940,
+            "from_cache": false,
+            "llm_calls": 0,
+            "pages_fetched": 2,
+            "partial": false,
+            "warnings": []
+          },
+          "recipe": "amazon-reviews",
+          "rows": [
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-29",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "Was good for the sale price I got it for. Something to be aware of though if you didn't know is that the 65W is shared among the 3 ports so multiple devices will not charge 65W at the same time. It's great for the size for travel.",
+              "title": "Good size and build quality",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-29",
+              "helpful_votes": null,
+              "rating": 1.0,
+              "review_id": null,
+              "text": "The charging speed is fine, but none of that matters because the folding prongs have almost no locking tension. The prongs fold or collapse which loses the connection in a standard vertical outlet. Tellingly, the listing photos only show it plugged into flat tabletop or angled outlets where gravity hides the flaw. If you plan to use this in a normal vertical wall outlet, skip it.",
+              "title": "Power means nothing when prongs collapse",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-28",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "The best \"wall wart\" I have ever found. This is my second of this item. I am replacing every adapter than came free with devices with these.",
+              "title": "Best \"wall wart\".",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-28",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "Good",
+              "title": "Very happy",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-28",
+              "helpful_votes": null,
+              "rating": 4.0,
+              "review_id": null,
+              "text": "This is a decent charger. It lasted 4 years before it became flaky and stopped working properly.",
+              "title": "Lasted 4 years",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-28",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "If you're looking for a fast 65W charger, this is it. I use it to fast charge my 3 DJI Neo 2 batteries all at once, iPad pro max, iPhone pro max and other devices.",
+              "title": "Look no further, this is it.",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-27",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "Outstanding charger for MacBook Pro, phone, iPad, bike accessories, what have you. Nice and lightweight and the prongs fold up so they're not pointing out. I always keep one in my bag.",
+              "title": "Outstanding charger for MacBook Pro, phone, iPad, bike accessories",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-27",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "Great as always! I can charge multiple devices at once",
+              "title": "Great as always!",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-26",
+              "helpful_votes": null,
+              "rating": 5.0,
+              "review_id": null,
+              "text": "Works great and has a solid feeling construction. Can charge 3 devices at once and fast charge! Value for money is fair.",
+              "title": "A solid charger brick",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            },
+            {
+              "asin": "B09C5RG6KV",
+              "author": null,
+              "country": "United States",
+              "date": "2026-11-26",
+              "helpful_votes": null,
+              "rating": 4.0,
+              "review_id": null,
+              "text": "Has worked well until recently when one of the ports stopped charging. Then after a week it started charging again.",
+              "title": "Has worked well until recently when one of the ports stopped charging",
+              "variant": null,
+              "verified": true,
+              "vine": null
+            }
+          ],
+          "usage": {
+            "boxes": [
+              "gate",
+              "recipe"
+            ],
+            "cache": "miss",
+            "engine": "recipe",
+            "lines": [
+              {
+                "about": "the call",
+                "boxes": [
+                  "gate"
+                ],
+                "cache": "miss",
+                "call": "recipes",
+                "engine": "gate",
+                "units": 1
+              },
+              {
+                "attempts": 1,
+                "cache": "api",
+                "call": "scrape",
+                "engine": "api",
+                "proxy": "isp",
+                "units": 1,
+                "url": "https://cdn.elements.amazon/…"
+              },
+              {
+                "attempts": 1,
+                "cache": "api",
+                "call": "scrape",
+                "engine": "api",
+                "proxy": "isp",
+                "units": 1,
+                "url": "https://cdn.elements.amazon/…"
+              }
+            ],
+            "remaining_before": {
+              "concurrent": 1428,
+              "requests": 1901,
+              "search": 2749
+            },
+            "units": 3
+          },
+          "version": 2
+        },
+        "_treg": {
+          "http_status": 200,
+          "call_id": "585d04ed5aa04df09baa0a9edd73ef68",
+          "charged_micro": 150,
+          "hint": "review"
+        }
+      }
+    }
+  ],
+  "total_bazaar_paid_micros": 1783,
+  "total_treg_charged_micro": 15000,
+  "total_combined_spend_usd": 0.016783
+}

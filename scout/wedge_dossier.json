@@ -1,0 +1,382 @@
+{
+  "entity": "g20_17_crossborder_tariff_sourcing_radar",
+  "product_name": "MarginRadar",
+  "domain": "empire.crossborder_tariff_sourcing_radar",
+  "version": "1.0.0",
+  "updated_at_utc": "2026-12-01T16:30:00Z",
+  "unix_ts": 1796142600,
+  "market_thesis": {
+    "core_insight": "Competitors generating hundreds of millions in annual recurring revenue prove massive willingness to pay in Amazon sourcing and landed-cost compliance, yet leave a glaring 2026 gap: sourcing suites ignore 2026 stacked tariffs and multi-origin routing, while customs tools ignore Amazon FBA unit economics and 1-to-3-star review defect engineering.",
+    "tariff_shock_2026": {
+      "section_301_china_stack": "Legacy Section 301 List 1-4A duties (7.5% to 25%, plus elevated 25%-100% strategic goods) stacked atop USTR 2026 structural excess capacity determinations pushing baseline China tariff stacks to 35%-60%+ on consumer electronics, hardware, and home goods.",
+      "reciprocal_and_overcapacity_overlays_2026": {
+        "CN": {
+          "label": "China",
+          "section_301_typical_pct": 25.0,
+          "reciprocal_overlay_pct": 20.0,
+          "typical_stacked_extra_pct": 45.0,
+          "notes": "Section 301 (7.5%-25%+) plus 2026 reciprocal/overcapacity overlay; escalating risk up to 40% additional if bilateral talks stall."
+        },
+        "VN": {
+          "label": "Vietnam",
+          "section_301_typical_pct": 0.0,
+          "reciprocal_overlay_pct": 20.0,
+          "typical_stacked_extra_pct": 20.0,
+          "notes": "Named in USTR 14-economy overcapacity determination (proposed up to 35%, reducible to 20% under reciprocal trade terms); still materially cheaper than China on electronics/homeware."
+        },
+        "MX_USMCA": {
+          "label": "Mexico (USMCA Qualifying)",
+          "section_301_typical_pct": 0.0,
+          "reciprocal_overlay_pct": 0.0,
+          "typical_stacked_extra_pct": 0.0,
+          "notes": "Excluded from USTR 14-economy overcapacity determination; qualifying USMCA goods enter at 0% MFN duty (Special column 'S') and 0% MPF, making nearshoring the single highest-impact margin lever for bulky steel/homeware/fitness SKUs."
+        },
+        "MX_NON_USMCA": {
+          "label": "Mexico (Non-USMCA)",
+          "section_301_typical_pct": 0.0,
+          "reciprocal_overlay_pct": 25.0,
+          "typical_stacked_extra_pct": 25.0,
+          "notes": "Goods failing USMCA rules of origin face MFN duty plus non-USMCA tariff overlay and full MPF."
+        },
+        "IN": {
+          "label": "India",
+          "section_301_typical_pct": 0.0,
+          "reciprocal_overlay_pct": 17.0,
+          "typical_stacked_extra_pct": 17.0,
+          "notes": "Named in USTR overcapacity list (proposed up to 25%, 17% under reciprocal terms); competitive for stainless steel housewares, textiles, and silicone/rubber consumer goods."
+        },
+        "TH": {
+          "label": "Thailand",
+          "section_301_typical_pct": 0.0,
+          "reciprocal_overlay_pct": 18.0,
+          "typical_stacked_extra_pct": 18.0,
+          "notes": "Proposed ~18% baseline reciprocal overlay; strong secondary hub for consumer electronics assembly, pet hardware, and molded plastics."
+        }
+      },
+      "section_321_de_minimis_closure": "Indefinite suspension of the $800 Section 321 de minimis exemption for China/Hong Kong and non-postal commercial cargo modes forces every parcel and direct-from-factory FBM/micro-replenishment shipment through formal or informal customs entry with full duties and MPF.",
+      "us_customs_user_fees_fy2026": {
+        "mpf_rate_pct": 0.3464,
+        "mpf_formal_min_usd": 32.71,
+        "mpf_formal_max_usd": 634.62,
+        "hmf_ocean_rate_pct": 0.125,
+        "hmf_applies_to": "Ocean freight entries at U.S. ports only (no cap, no floor)"
+      },
+      "amazon_fba_fees_2026": {
+        "referral_fee_typical_pct": "8% to 15% by category",
+        "base_fulfillment_bump_jan_2026_usd": 0.08,
+        "fuel_logistics_surcharge_apr_17_2026_pct": 3.5,
+        "holiday_peak_window": "October 15 through January 14 annually"
+      }
+    }
+  },
+  "competitors": [
+    {
+      "name": "Helium 10",
+      "category": "Amazon All-in-One Sourcing Suite",
+      "pricing_tiers": [
+        { "plan": "Starter (legacy/limited)", "monthly_usd": 39, "annual_equiv_monthly_usd": 29, "notes": "Heavily capped or retired in favor of Platinum push" },
+        { "plan": "Platinum", "monthly_usd": 129, "annual_equiv_monthly_usd": 99, "annual_total_usd": 1188 },
+        { "plan": "Diamond", "monthly_usd": 359, "annual_equiv_monthly_usd": 279, "annual_total_usd": 3348 },
+        { "plan": "Enterprise", "monthly_usd": 1499, "annual_equiv_monthly_usd": 1499, "notes": "Billed annually" }
+      ],
+      "subscription_lockin_pain": "Sellers on r/AmazonFBA actively churn-cycle (subscribe 1 month, export, cancel) because $99-$359/mo bundles Walmart/TikTok/PPC bloat they do not use during sourcing sprints.",
+      "missing_2026_capability": "Profitability calculator uses manual static duty input; no live USITC HTS lookup, no 2026 Section 301 + reciprocal country-switch simulator, and no factory defect spec export from 1-to-3-star reviews."
+    },
+    {
+      "name": "Jungle Scout",
+      "category": "Amazon Product Research & Market Intelligence",
+      "pricing_tiers": [
+        { "plan": "Starter", "monthly_usd": 49, "annual_equiv_monthly_usd": 29, "annual_total_usd": 348 },
+        { "plan": "Growth Accelerator", "monthly_usd": 79, "annual_equiv_monthly_usd": 49, "annual_total_usd": 588 },
+        { "plan": "Brand Owner", "monthly_usd": 149, "annual_equiv_monthly_usd": 129, "annual_total_usd": 1548 },
+        { "plan": "Cobalt Enterprise", "monthly_usd": null, "notes": "Custom enterprise quotes for $1M+ brands" }
+      ],
+      "subscription_lockin_pain": "Steep 40%-65% penalty for paying month-to-month instead of locking into an annual $348-$1,548 contract; seats and historical data gated behind higher tiers.",
+      "missing_2026_capability": "No automated multi-origin landed-cost route switch (CN vs VN vs MX USMCA vs IN vs TH), no MPF/HMF customs entry modeling, no automated defect-to-factory QC spec generation."
+    },
+    {
+      "name": "SellerAmp (SAS)",
+      "category": "Arbitrage & Wholesale Profit Analyzer",
+      "pricing_tiers": [
+        { "plan": "Getting Started", "monthly_usd": 19.95, "annual_equiv_monthly_usd": 16.63, "lookups_per_month": 1000 },
+        { "plan": "Getting Serious", "monthly_usd": 29.95, "annual_equiv_monthly_usd": 24.96, "lookups_per_month": "unlimited fair use" },
+        { "plan": "Going Pro", "monthly_usd": 49.95, "annual_equiv_monthly_usd": 41.63, "notes": "Multi-user teams" }
+      ],
+      "subscription_lockin_pain": "Recurring monthly charge even for occasional private-label importers; built for domestic retail/online arbitrage rather than cross-border FOB manufacturing.",
+      "missing_2026_capability": "Zero HS code classification, zero Section 301/reciprocal duty stacking, zero ocean vs air freight + Section 321 impact modeling, zero review defect mining."
+    },
+    {
+      "name": "Zonos",
+      "category": "Cross-Border Checkout Landed Cost API",
+      "pricing_tiers": [
+        { "plan": "Guaranteed Landed Cost", "per_order_usd": 2.0, "pct_of_duties_and_taxes": 10.0, "notes": "Weekly/recurring merchant billing tied to checkout order volume" }
+      ],
+      "subscription_lockin_pain": "Priced for live DTC checkout collection ($2/order + 10% of duties), not pre-purchase sourcing research or FBA batch container feasibility.",
+      "missing_2026_capability": "No Amazon ASIN scraping, no FBA referral/fulfillment/3.5% surcharge waterfall, no competitor review defect mining."
+    },
+    {
+      "name": "SimplyDuty",
+      "category": "Global Duty & HS Code API",
+      "pricing_tiers": [
+        { "plan": "Basic", "monthly_gbp": 9.99, "approx_monthly_usd": 13.0, "calls_per_month": 100 },
+        { "plan": "Higher API Tiers", "notes": "Scales monthly by API volume; free web spot calculator strictly rate-limited" }
+      ],
+      "subscription_lockin_pain": "Monthly recurring API subscription; returns raw duty percentages without FBA fees, freight, MPF/HMF container amortization, or retail margin waterfall.",
+      "missing_2026_capability": "No ASIN/Shopify URL ingestion, no CN-vs-VN-vs-MX-vs-IN-vs-TH sourcing comparison table, no 1-to-3-star defect factory spec."
+    },
+    {
+      "name": "Flexport (Tariff Simulator)",
+      "category": "Freight Forwarder Public Tariff Utility",
+      "pricing_tiers": [
+        { "plan": "Public Tariff Simulator", "monthly_usd": 0, "notes": "Free lead-gen web tool monetized via freight forwarding & customs brokerage contracts" }
+      ],
+      "subscription_lockin_pain": "Requires manual 10-digit HTS code entry, exact customs value, and trade-compliance fluency; built to funnel enterprise freight shippers into brokerage sales.",
+      "missing_2026_capability": "Cannot paste an Amazon ASIN or Shopify URL, does not calculate Amazon FBA referral/fulfillment/surcharge net margin, does not extract customer complaints into supplier specs."
+    },
+    {
+      "name": "Avalara (AvaTax + Landed Cost)",
+      "category": "Enterprise Tax & Customs Compliance",
+      "pricing_tiers": [
+        { "plan": "Core US Sales Tax", "monthly_usd_per_state": 79, "notes": "Base compliance before customs add-ons" },
+        { "plan": "Mid-Market Annual Package", "annual_usd_range": "7400-18000" },
+        { "plan": "Enterprise Multi-Module + Landed Cost", "annual_usd_range": "38000-75000+" }
+      ],
+      "subscription_lockin_pain": "Sales-gated enterprise annual contracts ($7.4K-$75K+/yr) plus implementation fees; completely inaccessible to independent Amazon/Shopify brands validating 50 candidate SKUs.",
+      "missing_2026_capability": "Zero product-sourcing intelligence, zero ASIN pricing/BSR context, zero review defect factory spec."
+    }
+  ],
+  "wholesale_endpoints": {
+    "paid_wholesale": [
+      {
+        "endpoint_id": "treg:treg.amazon.product.detail",
+        "role": "Primary routed Amazon ASIN detail (title, price, specs, ratings)",
+        "unit_cost_usd_min": 0.00135,
+        "unit_cost_usd_max": 0.015,
+        "billing_model": "Per successful hit (misses free; 0% markup routed waterfall)",
+        "observed_reliability": "crawl4ai primary $0.00135 (99.3% works, 95.4% hit) -> justoneapi $0.0148 -> serpapi $0.015"
+      },
+      {
+        "endpoint_id": "treg:treg.amazon.search.products",
+        "role": "Amazon keyword search for category/competitor benchmarking",
+        "unit_cost_usd_min": 0.0135,
+        "unit_cost_usd_max": 0.015,
+        "billing_model": "Per successful hit (misses free)",
+        "observed_reliability": "crawl4ai $0.0135 (99.5% works, 96.1% hit) -> justoneapi $0.0148 (100% works) -> serpapi $0.015 (100% works, 100% hit)"
+      },
+      {
+        "endpoint_id": "treg:serpapi.x.amazon-product",
+        "role": "Direct high-completeness fallback for Amazon ASIN specs + embedded reviews",
+        "unit_cost_usd_min": 0.015,
+        "unit_cost_usd_max": 0.015,
+        "billing_model": "Per successful call ($0.015/success)",
+        "observed_reliability": "High completeness structured product_results JSON"
+      },
+      {
+        "endpoint_id": "treg:crawl4ai.amazon.product.reviews",
+        "role": "Ultra-low-cost primary 1-to-3-star Amazon review scraper (8-13 fast page reviews or up to 100)",
+        "unit_cost_usd_min": 0.00015,
+        "unit_cost_usd_max": 0.00015,
+        "billing_model": "0.15 credits ($0.00015) per non-empty run; empty/failed free",
+        "observed_reliability": "Fast path on product-page reviews; pairs directly with treg.amazon.product.detail"
+      },
+      {
+        "endpoint_id": "treg:crawl4ai.shopify.store.products",
+        "role": "Shopify URL/store product catalog extraction (/products.json) for DTC paste-URL flow",
+        "unit_cost_usd_min": 0.00015,
+        "unit_cost_usd_max": 0.00015,
+        "billing_model": "$0.00015 per successful store fetch",
+        "observed_reliability": "Extracts title, vendor, type, price range, variants, stock, tags"
+      },
+      {
+        "endpoint_id": "apify:laisidata/amazon-reviews-scraper",
+        "role": "Secondary deep review scraper fallback for 50-500 1-to-3-star reviews when fast path has thin text",
+        "unit_cost_usd_min": 0.015,
+        "unit_cost_usd_max": 0.03,
+        "billing_model": "Compute Units + proxy (~$1.75-$3.00 per 1,000 review rows; ~$0.015-$0.03 per 10-review scrape)",
+        "observed_reliability": "Use strictly as secondary fallback behind crawl4ai.amazon.product.reviews ($0.00015) or justoneapi ($0.0148)"
+      },
+      {
+        "endpoint_id": "monid:tendata/v2/trade/hs-code",
+        "role": "Optional wholesale HS-code & trade-flow verification via Causal Bazaar/Monid wrapper",
+        "unit_cost_usd_min": 0.005,
+        "unit_cost_usd_max": 0.005,
+        "billing_model": "Per lookup wholesale (~$0.005) avoiding enterprise Tendata annual contract",
+        "observed_reliability": "Optional secondary verifier behind free live USITC HTS REST API"
+      }
+    ],
+    "free_live_government_and_fx": [
+      {
+        "endpoint_id": "usitc:hts_rest_search",
+        "url": "https://hts.usitc.gov/reststop/search?keyword=...",
+        "unit_cost_usd": 0.0,
+        "verified_live_status": "HTTP 200 JSON verified 2026-12-01",
+        "returns": "Official 8/10-digit HTS code, description, General MFN duty rate, Special FTA/USMCA ('S') eligibility"
+      },
+      {
+        "endpoint_id": "uk_gov:trade_tariff_v2",
+        "url": "https://www.trade-tariff.service.gov.uk/api/v2/search?q=...",
+        "unit_cost_usd": 0.0,
+        "verified_live_status": "HTTP 200 JSON verified 2026-12-01",
+        "returns": "UK commodity codes and tariff nomenclature for UK/EU cross-border expansion"
+      },
+      {
+        "endpoint_id": "frankfurter:fx_latest",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD",
+        "unit_cost_usd": 0.0,
+        "verified_live_status": "HTTP 200 JSON verified 2026-12-01",
+        "returns": "Live ECB-sourced USD FX rates (CNY, MXN, INR, THB, IDR, MYR, EUR, GBP, CAD)"
+      }
+    ],
+    "unit_economics_summary": {
+      "fast_path_cold_cogs_usd": 0.0015,
+      "fallback_worst_case_cogs_usd": 0.035,
+      "blended_cogs_with_70pct_sqlite_cache_usd": 0.0024,
+      "retail_revenue_per_credit_usd_range": [0.178, 0.29],
+      "projected_gross_margin_pct_range": [93.0, 99.1]
+    }
+  },
+  "live_fx_snapshot_2026_12_01": {
+    "base": "USD",
+    "date": "2026-12-01",
+    "rates": {
+      "CNY": 6.6646,
+      "MXN": 19.5819,
+      "INR": 92.5,
+      "THB": 33.835,
+      "IDR": 18361.0,
+      "MYR": 4.133,
+      "EUR": 0.91684,
+      "GBP": 0.76596,
+      "CAD": 1.4257
+    }
+  },
+  "wedge_48h": {
+    "positioning": "1-paste Amazon ASIN, Shopify product URL, or FOB cost -> instant 2026 US landed-cost waterfall + 5-country tariff route switch (CN vs VN vs MX USMCA vs IN vs TH) + 1-to-3-star review defect factory QC spec.",
+    "anti_lockin_hook": "Zero $99/mo subscription trap. Pay $29 once for 100 credits that never expire during your sourcing sprint, or upgrade to Pro ($89/mo) / Agency Pack ($199 / 1,000 credits) only when you scale.",
+    "pricing_skus": [
+      {
+        "sku_code": "starter_100",
+        "name": "MarginRadar Starter Pack (100 Credits)",
+        "billing_type": "one_time",
+        "price_usd": 29,
+        "credits": 100,
+        "price_per_credit_usd": 0.29,
+        "target_buyer": "Solo Amazon FBA & Shopify founders validating 20-100 candidate SKUs without monthly lock-in"
+      },
+      {
+        "sku_code": "pro_monthly_500",
+        "name": "MarginRadar Pro (500 Credits / Month)",
+        "billing_type": "recurring_monthly",
+        "price_usd": 89,
+        "credits": 500,
+        "price_per_credit_usd": 0.178,
+        "target_buyer": "Active 7-figure brands & sourcing teams running ongoing SKU audits, tariff alerts, and MCP agent pipelines"
+      },
+      {
+        "sku_code": "agency_1000",
+        "name": "MarginRadar Agency & Aggregator Pack (1,000 Credits)",
+        "billing_type": "one_time",
+        "price_usd": 199,
+        "credits": 1000,
+        "price_per_credit_usd": 0.199,
+        "target_buyer": "Sourcing agencies, freight consultants, and FBA aggregators auditing full catalogs in bulk"
+      }
+    ],
+    "compliance_disclaimer": "MarginRadar provides deterministic engineering landed-cost modeling and tariff route estimation tooling based on public USITC HTS and FX feeds. It is not a licensed customs broker, tax filing service, or legal counsel."
+  },
+  "demo_asins_and_categories": [
+    {
+      "preset_id": "gan_charger_65w",
+      "category": "Consumer Electronics / Power Accessories",
+      "demo_title": "65W 3-Port GaN USB-C Fast Wall Charger",
+      "reference_asin": "B09C5RG6KV",
+      "alternate_asin": "B08T5QN2TR",
+      "hts_code_usitc_verified": "8504.40.95.20",
+      "hts_description": "Static converters / power supplies, power output exceeding 50 W but not exceeding 150 W",
+      "mfn_general_rate_pct": 0.0,
+      "usmca_special_free": true,
+      "china_section_301_pct": 25.0,
+      "typical_retail_price_usd": 39.99,
+      "typical_fob_cn_usd": 6.8,
+      "typical_fob_vn_usd": 7.4,
+      "typical_fob_mx_usd": 8.6,
+      "est_fba_referral_pct": 15.0,
+      "est_fba_fulfillment_usd": 3.85,
+      "why_it_converts": "Massive China Section 301 (25%) + 2026 reciprocal overlay turns a $6.80 FOB charger into ~$9.86 duty-bearing cost from CN vs Vietnam/Thailand/Mexico savings of $1.50-$2.30/unit; clear 1-to-3-star defects (coil whine, loose wall prong grip, USB-C port dropout on dual load)."
+    },
+    {
+      "preset_id": "insulated_tumbler_40oz",
+      "category": "Home & Kitchen / Drinkware",
+      "demo_title": "40oz Insulated Stainless Steel Tumbler with Handle & Straw",
+      "reference_asin": "B0BQZ9419L",
+      "alternate_asin": "B0B4F3N29G",
+      "hts_code_usitc_verified": "9617.00.30.00",
+      "hts_description": "Vacuum flasks and other vacuum vessels, capacity exceeding 1 liter but not exceeding 2 liters",
+      "mfn_general_rate_pct": 6.9,
+      "usmca_special_free": true,
+      "china_section_301_pct": 25.0,
+      "typical_retail_price_usd": 34.99,
+      "typical_fob_cn_usd": 4.9,
+      "typical_fob_in_usd": 5.5,
+      "typical_fob_mx_usd": 6.2,
+      "est_fba_referral_pct": 15.0,
+      "est_fba_fulfillment_usd": 5.95,
+      "why_it_converts": "High MFN base (6.9%) + China Section 301 (25%) + 2026 overlay (~51.9% total duty from CN) vs 0% USMCA Mexico or ~23.9% India; bulky cubic volume highlights ocean vs air freight + HMF/MPF math; iconic 1-to-3-star defects (lid gasket leakage, powder-coat chipping in dishwasher, handle weld rattle)."
+    },
+    {
+      "preset_id": "silicone_airfryer_liners",
+      "category": "Home & Kitchen / Cookware Accessories",
+      "demo_title": "Reusable Food-Grade Silicone Air Fryer Liner (2-Pack)",
+      "reference_asin": "B0B5Z9H7K4",
+      "hts_code_usitc_verified": "3924.10.40.00",
+      "hts_description": "Tableware and kitchenware of plastics/silicone, other",
+      "mfn_general_rate_pct": 3.4,
+      "usmca_special_free": true,
+      "china_section_301_pct": 25.0,
+      "typical_retail_price_usd": 16.99,
+      "typical_fob_cn_usd": 1.85,
+      "typical_fob_vn_usd": 2.05,
+      "typical_fob_mx_usd": 2.35,
+      "est_fba_referral_pct": 15.0,
+      "est_fba_fulfillment_usd": 3.65,
+      "why_it_converts": "Classic low-ticket SKU devastated by Section 321 de minimis closure and 2026 FBA 3.5% surcharge; shows sellers immediately when a $16.99 SKU goes net-negative unless consolidated by ocean or re-sourced; top defects (chemical odor at 400F, flimsy wall collapse, oil pooling)."
+    },
+    {
+      "preset_id": "tpe_yoga_mat_6mm",
+      "category": "Sports & Outdoors / Fitness",
+      "demo_title": "Eco-Friendly 6mm Non-Slip TPE Yoga Mat with Carrying Strap",
+      "reference_asin": "B08596L2M9",
+      "hts_code_usitc_verified": "9506.91.00.30",
+      "hts_description": "Articles and equipment for general physical exercise, gymnastics or athletics",
+      "mfn_general_rate_pct": 4.6,
+      "usmca_special_free": true,
+      "china_section_301_pct": 7.5,
+      "typical_retail_price_usd": 29.99,
+      "typical_fob_cn_usd": 4.2,
+      "typical_fob_vn_usd": 4.45,
+      "typical_fob_mx_usd": 5.1,
+      "est_fba_referral_pct": 15.0,
+      "est_fba_fulfillment_usd": 6.45,
+      "why_it_converts": "Large-standard dimensional weight + 4.6% MFN + Section 301 List 4A (7.5%) + 2026 overlay makes Mexico USMCA (0% duty + truck transit) beat Asian ocean freight on both speed and margin; top defects (slippery when sweaty, permanent crease marks, tearing edges)."
+    },
+    {
+      "preset_id": "led_architect_desk_lamp",
+      "category": "Home Office / Lighting",
+      "demo_title": "Dimmable Clamp LED Architect Desk Lamp with USB-C",
+      "reference_asin": "B09375W5K2",
+      "hts_code_usitc_verified": "9405.21.80.10",
+      "hts_description": "Electric table, desk, bedside or floor-standing lamps, designed for use solely with LED light sources, household",
+      "mfn_general_rate_pct": 3.9,
+      "usmca_special_free": true,
+      "china_section_301_pct": 25.0,
+      "typical_retail_price_usd": 45.99,
+      "typical_fob_cn_usd": 8.5,
+      "typical_fob_vn_usd": 9.2,
+      "typical_fob_th_usd": 9.3,
+      "typical_fob_mx_usd": 10.6,
+      "est_fba_referral_pct": 15.0,
+      "est_fba_fulfillment_usd": 6.15,
+      "why_it_converts": "High-AOV category where 28.9%+ China Section 301+MFN plus 2026 reciprocal tariff eats ~$4.15/unit; switching to Vietnam/Thailand/Mexico recovers $1.80-$2.60/unit; top defects (clamp strips desk edge, spring arm sags over time, power brick hums)."
+    }
+  ]
+}

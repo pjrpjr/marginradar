@@ -1,0 +1,19 @@
+# Automatic HTTPS reverse proxy for G20-17 MarginRadar (VPS / Docker Compose)
+# Set MARGINRADAR_DOMAIN=marginradar.yourdomain.com before launching Caddy.
+
+{$MARGINRADAR_DOMAIN:marginradar.example.com} {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:8797 {
+        health_uri /health
+        health_interval 15s
+        health_timeout 5s
+    }
+}

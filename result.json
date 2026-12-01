@@ -1,0 +1,142 @@
+{
+  "organism_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "domain_signature": "empire.crossborder_tariff_sourcing_radar",
+  "target_slug": "marginradar_2026_tariff_sourcing_radar",
+  "product_name": "MarginRadar — 2026 Cross-Border Landed-Cost, Multi-Origin Tariff Route Switch & Review-Defect Factory Spec Engine",
+  "exit_state": "PROVEN",
+  "generated_at_utc": "2026-12-01T17:12:30Z",
+  "energy_spent_usd": 0.016783,
+  "energy_budget_cap_usd": 2.0,
+  "r0_estimate": 3.2,
+  "genome_checksum_sha256": "c540be724913797ce39f0398aac08e2aefaf48582b0d9f16b2edb15616510664",
+  "creem_monetization": {
+    "billing_engine": "src/billing.py (Creem API v1 via curl -K - stdin + SQLite WAL prepaid CreditLedger with BEGIN IMMEDIATE and HMAC-SHA256 webhook idempotency)",
+    "mode": "live",
+    "state_path": "data/creem_catalog_state.json",
+    "skus": [
+      {
+        "sku_id": "sku_marginradar_pack_100",
+        "price_usd": 29.0,
+        "credits": 100,
+        "billing_type": "onetime",
+        "creem_product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+        "product_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+        "verified_checkout_id": "ch_2cufrhREecxRNGJjGJcb8y",
+        "verified_checkout_url": "https://www.creem.io/checkout/prod_7QSH0591pyVlzoWLYLuyDq/ch_2cufrhREecxRNGJjGJcb8y"
+      },
+      {
+        "sku_id": "sku_marginradar_seller_pro_89",
+        "price_usd": 89.0,
+        "credits": 500,
+        "billing_type": "recurring",
+        "billing_period": "every-month",
+        "creem_product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+        "product_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+        "verified_checkout_id": "ch_3JgnVUAfWhIwY4GSiQD3IE",
+        "verified_checkout_url": "https://www.creem.io/checkout/prod_IoS7RDlyBuV6m5lJq7ovC/ch_3JgnVUAfWhIwY4GSiQD3IE"
+      },
+      {
+        "sku_id": "sku_marginradar_agency_1000",
+        "price_usd": 199.0,
+        "credits": 1000,
+        "billing_type": "onetime",
+        "creem_product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "product_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "verified_checkout_id": "ch_3VAyCvp22XZNezIKwe4Pno",
+        "verified_checkout_url": "https://www.creem.io/checkout/prod_6uq2kdi8HkQBDGtY8AgvrU/ch_3VAyCvp22XZNezIKwe4Pno"
+      }
+    ]
+  },
+  "bazaar_receipts": {
+    "loop3_paid_bazaar_use": {
+      "card_id": "monid:apify/delicious_zebu/amazon-product-details-scraper",
+      "routed_via": "monid_wholesale_tool_bridge",
+      "run_id": "r_149c0ac6de39",
+      "idem_key": "g20_17_loop3_monid_amz_detail_v1",
+      "paid_micros": 1783,
+      "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949"
+    },
+    "loop3_direct_treg_calls": {
+      "charged_micro": 15000,
+      "call_ids": [
+        "f15250d2f8814ec485ff4c5a4aa4ab48",
+        "8a0f598eb070450a9aa1d7b49a33a0e3",
+        "585d04ed5aa04df09baa0a9edd73ef68"
+      ]
+    },
+    "loop4_bazaar_publish_card": {
+      "card_id": "crossborder_tariff_sourcing_radar_v1",
+      "is_public": 1,
+      "price_micros": 35000,
+      "run_id": "r_1a30724be612",
+      "receipt_sig": "a82e13562aa3497a6b50f0fe6a29d95a29a3c158bb368e1576e2623b82cde31e",
+      "local_hand_path": "/Users/a1-6/Library/Application Support/causal-bazaar/genesis-loop_17/run_hand.py"
+    }
+  },
+  "live_test_evidence": {
+    "usitc_live_hts_queries_verified": 6,
+    "uk_trade_tariff_verified": true,
+    "frankfurter_fx_verified": true,
+    "live_shopify_stores_verified": [
+      "https://ridge.com/products/vacuum-packing-set-6-pack",
+      "https://www.allbirds.com/products/womens-recycled-tee-logo",
+      "https://fellowproducts.com/products/peace-love-espresso"
+    ],
+    "live_amazon_asins_verified": [
+      "B09C5RG6KV",
+      "B0CP9Z1S51"
+    ]
+  },
+  "gate_6_launch_and_distribution_assets": {
+    "public_https_deploy_bundle": [
+      "deploy/Dockerfile",
+      "deploy/fly.toml",
+      "deploy/render.yaml",
+      "deploy/Caddyfile",
+      "deploy/deploy_public.sh",
+      "deploy/PUBLIC_DEPLOY_README.md"
+    ],
+    "seo_geo_guides_count": 32,
+    "agent_discovery_files": [
+      "llms.txt",
+      "skill.md",
+      "POST /mcp"
+    ],
+    "multi_market_listing": "growth/multi_market_listing.json",
+    "market_kill_clock": {
+      "path": "growth/market_kill_clock.json",
+      "public_https_deadline_hours": 72,
+      "zero_revenue_kill_days": 14
+    }
+  },
+  "sorries": [
+    {
+      "sorry_id": "SORRY-G20-17-001",
+      "path": "sorries/sorry_usitc_ch99_tariff_diff_oracle.json",
+      "status": "OPEN"
+    },
+    {
+      "sorry_id": "SORRY-G20-17-002",
+      "path": "sorries/sorry_treg_bridge_wallet_precheck.json",
+      "status": "OPEN"
+    }
+  ],
+  "oracle_items": [
+    {
+      "item_id": "HO-G20-17-DEPLOY-WEBHOOK-01",
+      "path": "oracle/public_https_and_creem_webhook_activation.json",
+      "requires_terminal": false,
+      "prep_completed_pct": 99.0,
+      "expected_value_usd": 450.0,
+      "status": "PENDING"
+    }
+  ],
+  "gates_verification": {
+    "gate_1_unit_and_integration_tests": "PASS (43/43 under python3 -W default and python3 -W error)",
+    "gate_2_edge_hand_blackbox_cli": "PASS (loop_17/run_hand.py and causal-bazaar/genesis-loop_17/run_hand.py exit 0, valid JSON)",
+    "gate_3_zero_jargon_lint": "PASS (0 violations across all loop_17 and genesis-loop_17 files)",
+    "gate_4_kernel_laws_and_isolated_harvest": "PASS (laws.py, SorryBounty, validate_oracle_item, TemporaryDirectory harvest_organisms)",
+    "gate_5_genome_and_result_integrity": "PASS (GenomeSnapshot SHA-256 verify_checksum() == True, c540be724913797ce39f0398aac08e2aefaf48582b0d9f16b2edb15616510664)",
+    "gate_6_launch_and_revenue_double_signoff": "PASS (deploy bundle, 3 live Creem products/checkouts, 32 SEO/GEO guides, llms.txt, skill.md, 3-channel multi_market_listing, 72h/14d kill clock, 1% Human Oracle)"
+  }
+}

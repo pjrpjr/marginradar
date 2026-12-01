@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "brand_name": "MarginRadar",
+  "owner_role": "growth",
+  "currency": "USD",
+  "launch_utc": "2026-12-01T16:45:00Z",
+  "launch_unix_ts": 1796143500,
+  "public_https_deadline_hours": 72,
+  "public_https_deadline_utc": "2026-12-04T16:45:00Z",
+  "public_https_deadline_unix_ts": 1796402700,
+  "zero_revenue_kill_days": 14,
+  "zero_revenue_kill_utc": "2026-12-15T16:45:00Z",
+  "zero_revenue_kill_unix_ts": 1797353100,
+  "clock_status": "armed",
+  "deployment_gate_72h": {
+    "checkpoint_name": "72-Hour Public HTTPS & First-Conversion Pulse",
+    "deadline_utc": "2026-12-04T16:45:00Z",
+    "mandatory_requirements": [
+      "Public HTTPS storefront live on custom domain or Fly/Render TLS endpoint with GET /health returning HTTP 200",
+      "Live Creem API v1 checkout URLs active across all 3 SKUs ($29 pack / $89mo Pro / $199 agency vault) with verified HMAC-SHA256 webhook credit grant",
+      "All 32 English SEO/GEO pages served cleanly on GET /guides/ and GET /guides/<slug>, plus /llms.txt, /skill.md, and POST /mcp",
+      "Causal Bazaar card crossborder_tariff_sourcing_radar_v1 published live (is_public: 1)"
+    ],
+    "traction_targets": {
+      "min_interactive_runs": 100,
+      "min_checkout_intents": 15,
+      "min_paid_orders": 1,
+      "min_net_revenue_usd": 29.0
+    },
+    "deterministic_freeze_condition": {
+      "trigger": "If public HTTPS storefront OR live Creem checkout is NOT reachable by 2026-12-04T16:45:00Z",
+      "action": "FREEZE_FEATURE_WORK",
+      "remediation": "Halt all non-deployment edits immediately; resolve public HTTPS / TLS / Creem checkout blocker before resuming distribution."
+    },
+    "conversion_pivot_condition": {
+      "trigger": "If interactive_runs >= 100 by 72h but paid_orders == 0",
+      "action": "CONVERSION_REPAIR_SPRINT",
+      "remediation": "Audit /api/try-free to /api/checkout drop-off, promote top-clicked tariff preset above the fold, and test a $19/50-credit micro-entry pack."
+    }
+  },
+  "market_kill_gate_14d": {
+    "checkpoint_name": "14-Day Zero-Revenue Kill & Reallocation Verdict",
+    "deadline_utc": "2026-12-15T16:45:00Z",
+    "scale_up_thresholds": {
+      "min_net_creem_revenue_usd": 300.0,
+      "or_min_active_paid_accounts": 5,
+      "and_growing_organic_or_mcp_calls": true
+    },
+    "deterministic_kill_conditions": [
+      {
+        "rule_id": "kill_zero_revenue_14d",
+        "condition": "net_settled_revenue_usd == 0.0 AND bazaar_toll_revenue_usd == 0.0 at 2026-12-15T16:45:00Z",
+        "action": "KILL_AND_ARCHIVE",
+        "details": "Freeze acquisition spend/effort, mark organism archived in market ledger, keep passive read-only endpoints only if zero hosting cost, and reallocate engineering cycles."
+      },
+      {
+        "rule_id": "pivot_sub_100_revenue_14d",
+        "condition": "0.0 < total_revenue_usd < 100.0 at 2026-12-15T16:45:00Z after full 32-guide indexing, seller community distribution, and Bazaar/Treg/MCP listing",
+        "action": "NARROW_B2B_PIVOT_OR_ARCHIVE",
+        "details": "Drop broad SMB outreach and test a focused 7-day pivot exclusively targeting US sourcing agencies and Mexico USMCA nearshoring brokers ($199 vault); archive if still below $300 total."
+      }
+    ]
+  },
+  "telemetry_sources": {
+    "creem_orders_endpoint": "/api/webhooks/creem",
+    "credit_ledger_sqlite": "data/credit_ledger.sqlite",
+    "health_endpoint": "/health",
+    "bazaar_card_id": "crossborder_tariff_sourcing_radar_v1"
+  },
+  "compliance_notice": "MarginRadar provides deterministic engineering landed-cost modeling and HTS tariff estimation tooling only. It is not a licensed customs brokerage and does not provide formal customs, tax, or regulatory counsel."
+}

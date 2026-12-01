@@ -1,0 +1,44 @@
+{
+  "item_id": "HO-G20-17-DEPLOY-WEBHOOK-01",
+  "organism_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "action_plain_zh": "一键部署 MarginRadar 公网 HTTPS 服务（使用已就绪的 deploy/Render 或 Fly 配置），并在 Creem Dashboard 将 3 个已上线商品的 Webhook 地址绑定到 https://<your-domain>/api/webhooks/creem 以激活全自动点数入账",
+  "one_click_url": "https://creem.io/dashboard",
+  "prep_completed_pct": 99.0,
+  "expected_value_usd": 450.0,
+  "requires_terminal": false,
+  "status": "PENDING",
+  "verified_evidence": {
+    "creem_live_products": {
+      "sku_marginradar_pack_100": {
+        "product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+        "product_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+        "verified_checkout_id": "ch_2cufrhREecxRNGJjGJcb8y"
+      },
+      "sku_marginradar_seller_pro_89": {
+        "product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+        "product_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+        "verified_checkout_id": "ch_3JgnVUAfWhIwY4GSiQD3IE"
+      },
+      "sku_marginradar_agency_1000": {
+        "product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "product_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "verified_checkout_id": "ch_3VAyCvp22XZNezIKwe4Pno"
+      }
+    },
+    "deploy_bundle_ready": [
+      "deploy/Dockerfile",
+      "deploy/fly.toml",
+      "deploy/render.yaml",
+      "deploy/Caddyfile",
+      "deploy/deploy_public.sh",
+      "deploy/PUBLIC_DEPLOY_README.md"
+    ],
+    "live_bazaar_receipt": {
+      "run_id": "r_149c0ac6de39",
+      "paid_micros": 1783,
+      "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949"
+    },
+    "webhook_endpoint": "POST /api/webhooks/creem",
+    "verification_suite": "43/43 tests pass under python3 -W error including HMAC-SHA256 webhook verification, concurrent SQLite WAL CreditLedger, live Creem catalog sync, and isolated harvest_organisms"
+  }
+}

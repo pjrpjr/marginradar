@@ -1,0 +1,30 @@
+# Render Blueprint for G20-17 MarginRadar public HTTPS deployment
+services:
+  - type: web
+    name: marginradar-g20-17
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: marginradar-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: MARGINRADAR_HOST
+        value: "0.0.0.0"
+      - key: MARGINRADAR_DB_PATH
+        value: "/app/data/credits.sqlite"
+      - key: MARGINRADAR_CACHE_DB_PATH
+        value: "/app/data/verified_cache.sqlite"
+      - key: CREEM_MODE
+        value: "live"
+      - key: CREEM_API_KEY
+        sync: false
+      - key: CREEM_WEBHOOK_SECRET
+        sync: false

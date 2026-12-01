@@ -1,0 +1,48 @@
+{
+  "card_id": "crossborder_tariff_sourcing_radar_v1",
+  "author_organism_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "track": "AXIOM_FORGE",
+  "is_public": 1,
+  "exclusive_alpha": false,
+  "status": "PUBLIC_TOLL",
+  "proven_runs": 2,
+  "downstream_callers": [
+    "g20_17_crossborder_tariff_sourcing_radar_smoke_caller"
+  ],
+  "run_id": "r_1a30724be612",
+  "receipt_sig": "a82e13562aa3497a6b50f0fe6a29d95a29a3c158bb368e1576e2623b82cde31e",
+  "local_hand_path": "/Users/a1-6/Library/Application Support/causal-bazaar/genesis-loop_17/run_hand.py",
+  "outputs_spec": {
+    "format": "application/json",
+    "actions": [
+      "analyze-product",
+      "compare-tariff-routes",
+      "lookup-hts",
+      "extract-review-gaps",
+      "catalog",
+      "credits",
+      "checkout",
+      "billing-doctor",
+      "self-test"
+    ],
+    "fields": {
+      "ok": "bool",
+      "data_provenance": "Source provenance tags across product, USITC HTS, Frankfurter FX, and review inputs",
+      "product": "Normalized ASIN, Shopify, or keyword product specification with FOB, retail price, weight, and dimensions",
+      "hts_classification": "Live USITC HTS and optional UK Trade Tariff classification with Column 1 MFN duty rate",
+      "fx_rates": "Live Frankfurter USD exchange rates with 2026 fallback table",
+      "tariff_routes": "Ranked multi-origin landed-cost table across 9 CN/VN/MX USMCA/IN/TH/MY routes with Section 301, 2026 reciprocal tariffs, MPF/HMF, Section 321 warnings, and annual savings",
+      "channel_economics": "Side-by-side 2026 Amazon FBA, Shopify DTC, and TikTok Shop net margin, ROI, break-even ACoS, and fourth-quarter peak storage modeling",
+      "tariff_shock_stress_test": "+10%, +25%, and +50% incremental tariff shock resilience scenarios with required retail price lift",
+      "review_defect_intelligence": "Deterministic 10-bucket 1-to-3-star review defect clustering and factory BOM/QC upgrade specification",
+      "radar_score": "Deterministic integer 0..100 sourcing score",
+      "verdict": "GO_LAUNCH | SWITCH_ORIGIN | NEGOTIATE_FOB | PASS_MARGIN_TRAP",
+      "attestation_sha256": "Canonical 64-hex SHA-256 attestation digest of the deterministic report",
+      "disclaimer": "Deterministic engineering estimation tooling notice (not licensed customs brokerage or legal/tax advice)"
+    },
+    "deterministic": true,
+    "price_micros": 35000,
+    "risk_tier": "Tier-S",
+    "side_effect_class": "read_public_deterministic"
+  }
+}

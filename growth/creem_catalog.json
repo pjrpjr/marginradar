@@ -1,0 +1,103 @@
+{
+  "product_slug": "g20_17_crossborder_tariff_sourcing_radar",
+  "brand_name": "MarginRadar",
+  "tagline": "2026 Cross-Border Landed-Cost, Multi-Origin Tariff Switch & Review-Defect Factory Spec Engine",
+  "currency": "USD",
+  "entity_status": "independent_engineering_tooling_team",
+  "payment_provider": "creem",
+  "creem_api_base": "https://api.creem.io/v1",
+  "catalog_mode": "live",
+  "live_synced_utc": "2026-12-01T16:56:41Z",
+  "compliance_notice": "MarginRadar provides deterministic engineering landed-cost modeling, public USITC/UK HTS tariff estimation, and review-defect clustering tooling only. It is not a licensed customs brokerage and does not provide tax, customs brokerage, or regulatory counsel.",
+  "privacy_promise": "Zero-data-resale guarantee: your ASINs, FOB factory quotes, and sourcing sheets are never sold, shared, or exposed to competing sellers.",
+  "free_trial": {
+    "endpoint": "/api/try-free",
+    "credits_granted": 1,
+    "requires_card": false,
+    "description": "1 free instant landed-cost waterfall, multi-origin tariff route switch, and review-defect factory spec run per browser or account."
+  },
+  "skus": [
+    {
+      "sku_id": "sku_marginradar_pack_100",
+      "project_id": "g20_17_crossborder_tariff_sourcing_radar",
+      "name": "MarginRadar Starter Pack (100 Credits)",
+      "tagline": "Pay once, zero monthly lock-in — validate 100 SKUs and tariff routes on demand",
+      "description": "One-time flat-fee prepaid pack of 100 MarginRadar analysis credits ($0.29 per credit, never expires). Includes live USITC and UK HTS lookups, 2026 Section 301 and reciprocal tariff calculations, US MPF and ocean HMF estimation, multi-origin route comparisons across China, Vietnam, Mexico USMCA, India, and Thailand, 2026 Amazon FBA and Shopify DTC unit economics, and 1-to-3-star review defect factory specs. Deterministic engineering estimation tooling only; not a licensed customs brokerage.",
+      "price_cents": 2900,
+      "price_usd": 29.0,
+      "per_credit_usd": 0.29,
+      "currency": "USD",
+      "billing_type": "onetime",
+      "credits": 100,
+      "tax_mode": "exclusive",
+      "tax_category": "saas",
+      "badge": "No Subscription Lock-In",
+      "cta_label": "Buy 100 Credits — $29",
+      "creem_product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+      "checkout_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+      "verified_checkout_session_id": "ch_2cufrhREecxRNGJjGJcb8y",
+      "features": [
+        "100 prepaid analysis credits ($0.29/run, never expire)",
+        "Full 2026 landed-cost waterfall (HTS + Sec 301 + Reciprocal + MPF/HMF)",
+        "6+ country route comparator (CN vs VN vs MX USMCA vs IN vs TH)",
+        "1-to-3-star review defect clustering & factory QC upgrade sheet",
+        "Zero recurring billing — top up only when you source"
+      ]
+    },
+    {
+      "sku_id": "sku_marginradar_seller_pro_89",
+      "project_id": "g20_17_crossborder_tariff_sourcing_radar",
+      "name": "MarginRadar Seller Pro (500 Credits/Month)",
+      "tagline": "Best per-credit rate ($0.178) for active FBA, Shopify & TikTok Shop brands",
+      "description": "Monthly recurring flat-fee software subscription granting 500 MarginRadar analysis credits every billing cycle ($0.178 per credit). Built for active cross-border brands running continuous 2026 tariff stress tests (+10%/+25%/+50% shock modeling), multi-origin factory switching, Amazon FBA fourth-quarter peak storage modeling, review-defect QC specs, and automated MCP/API workflows. Deterministic engineering estimation tooling only; not a licensed customs brokerage.",
+      "price_cents": 8900,
+      "price_usd": 89.0,
+      "per_credit_usd": 0.178,
+      "currency": "USD",
+      "billing_type": "recurring",
+      "billing_period": "every-month",
+      "credits": 500,
+      "tax_mode": "exclusive",
+      "tax_category": "saas",
+      "badge": "Most Popular",
+      "cta_label": "Start Seller Pro — $89/mo",
+      "creem_product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+      "checkout_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+      "verified_checkout_session_id": "ch_3JgnVUAfWhIwY4GSiQD3IE",
+      "features": [
+        "500 fresh analysis credits every month ($0.178/run)",
+        "+10% / +25% / +50% tariff shock & break-even ACoS stress testing",
+        "Priority MCP JSON-RPC 2.0 & REST API access for catalog scripts",
+        "Section 321 China/HK de minimis & USMCA origin eligibility flags",
+        "Cancel anytime in 1 click via Creem customer portal"
+      ]
+    },
+    {
+      "sku_id": "sku_marginradar_agency_1000",
+      "project_id": "g20_17_crossborder_tariff_sourcing_radar",
+      "name": "MarginRadar Agency & Brand Vault (1,000 Credits)",
+      "tagline": "Bulk prepaid sourcing intelligence ($0.199/run) for agencies, 3PLs & aggregators",
+      "description": "One-time flat-fee bulk credit pack granting 1,000 prepaid MarginRadar analysis credits ($0.199 per credit, never expires). Engineered for sourcing agencies, freight forwarders, multi-brand operators, and aggregators auditing full supplier catalogs across China, Vietnam, Mexico USMCA, India, and Thailand with exportable SHA-256 attested JSON reports and factory defect checklists. Deterministic engineering estimation tooling only; not a licensed customs brokerage.",
+      "price_cents": 19900,
+      "price_usd": 199.0,
+      "per_credit_usd": 0.199,
+      "currency": "USD",
+      "billing_type": "onetime",
+      "credits": 1000,
+      "tax_mode": "exclusive",
+      "tax_category": "saas",
+      "badge": "Best Bulk Value",
+      "cta_label": "Buy 1,000 Credits — $199",
+      "creem_product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "checkout_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "verified_checkout_session_id": "ch_3VAyCvp22XZNezIKwe4Pno",
+      "features": [
+        "1,000 prepaid credits ($0.199/run, zero expiration)",
+        "Batch-ready JSON + SHA-256 attestation hashes for client handoff",
+        "Full multi-origin route optimization across 6+ shipping lanes",
+        "Zero seat fees — share credits across your sourcing team",
+        "Direct CLI, REST API & MCP server integration included"
+      ]
+    }
+  ]
+}

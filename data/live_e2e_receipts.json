@@ -1,0 +1,351 @@
+{
+  "entity": "g20_17_crossborder_tariff_sourcing_radar",
+  "generated_at_utc": "2026-12-01T17:05:13.151033+00:00",
+  "budget_cap_usd": 2.0,
+  "total_bazaar_paid_micros": 1783,
+  "total_treg_charged_micro": 15000,
+  "total_combined_spend_usd": 0.016783,
+  "causal_bazaar_verified_receipt": {
+    "card_id": "monid:apify/delicious_zebu/amazon-product-details-scraper",
+    "idem_key": "g20_17_loop3_monid_amz_detail_v1",
+    "run_id": "r_149c0ac6de39",
+    "outcome": "ok",
+    "paid_micros": 1783,
+    "receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949"
+  },
+  "causal_bazaar_bridge_attempts": [
+    {
+      "card_id": "treg:treg.amazon.product.detail",
+      "idem_key": "g20_17_loop3_amz_detail_v1",
+      "run_id": "r_b48aaf9bfbf5",
+      "paid_micros": 0,
+      "receipt_sig": "651577ac78641bdb3a42017a9c5f81b2a279ad9a2310cb6c88e8e37e0810f8ba",
+      "note": "upstream treg_wholesale_tool_bridge wallet had insufficient_balance (paid_micros=0); satisfied via direct treg + monid bazaar_use"
+    },
+    {
+      "card_id": "treg:treg.amazon.search.products",
+      "idem_key": "g20_17_loop3_amz_search_v1",
+      "run_id": "r_1a4497c71c45",
+      "paid_micros": 0,
+      "receipt_sig": "fb1ebe7465007bd601b5a3953a52eea71bdc818dbdc8f38e29794db0c475335a",
+      "note": "upstream treg_wholesale_tool_bridge wallet had insufficient_balance (paid_micros=0); satisfied via direct treg + monid bazaar_use"
+    },
+    {
+      "card_id": "treg:crawl4ai.amazon.product.reviews",
+      "idem_key": "g20_17_loop3_amz_reviews_v1",
+      "run_id": "r_7d300be8822d",
+      "paid_micros": 0,
+      "receipt_sig": "83dbdee36183ac3626c2ca5ac64d560c637322320884217fc6f31a11fc18bd82",
+      "note": "upstream treg_wholesale_tool_bridge wallet had insufficient_balance (paid_micros=0); satisfied via direct treg + monid bazaar_use"
+    }
+  ],
+  "direct_treg_live_calls": [
+    {
+      "name": "treg_amazon_product_detail",
+      "call_id": "f15250d2f8814ec485ff4c5a4aa4ab48",
+      "http_status": 200,
+      "charged_micro": 1350
+    },
+    {
+      "name": "treg_amazon_search_products",
+      "call_id": "8a0f598eb070450a9aa1d7b49a33a0e3",
+      "http_status": 200,
+      "charged_micro": 13500
+    },
+    {
+      "name": "treg_amazon_product_reviews",
+      "call_id": "585d04ed5aa04df09baa0a9edd73ef68",
+      "http_status": 200,
+      "charged_micro": 150
+    }
+  ],
+  "creem_live_catalog_sync": {
+    "mode": "live",
+    "state_path": "/Users/a1-6/singularity/genesis/swarm_loops/loop_17/data/creem_catalog_state.json",
+    "skus": {
+      "sku_marginradar_pack_100": {
+        "sku_id": "sku_marginradar_pack_100",
+        "creem_product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+        "checkout_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+        "mode": "live",
+        "billing_type": "onetime",
+        "billing_period": null,
+        "price_cents": 2900,
+        "credits": 100
+      },
+      "sku_marginradar_seller_pro_89": {
+        "sku_id": "sku_marginradar_seller_pro_89",
+        "creem_product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+        "checkout_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+        "mode": "live",
+        "billing_type": "recurring",
+        "billing_period": "every-month",
+        "price_cents": 8900,
+        "credits": 500
+      },
+      "sku_marginradar_agency_1000": {
+        "sku_id": "sku_marginradar_agency_1000",
+        "creem_product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "checkout_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+        "mode": "live",
+        "billing_type": "onetime",
+        "billing_period": null,
+        "price_cents": 19900,
+        "credits": 1000
+      }
+    },
+    "verified_live_checkouts": {
+      "sku_marginradar_pack_100": {
+        "checkout_id": "ch_2cufrhREecxRNGJjGJcb8y",
+        "checkout_url": "https://www.creem.io/checkout/prod_7QSH0591pyVlzoWLYLuyDq/ch_2cufrhREecxRNGJjGJcb8y"
+      },
+      "sku_marginradar_seller_pro_89": {
+        "checkout_id": "ch_3JgnVUAfWhIwY4GSiQD3IE",
+        "checkout_url": "https://www.creem.io/checkout/prod_IoS7RDlyBuV6m5lJq7ovC/ch_3JgnVUAfWhIwY4GSiQD3IE"
+      },
+      "sku_marginradar_agency_1000": {
+        "checkout_id": "ch_3VAyCvp22XZNezIKwe4Pno",
+        "checkout_url": "https://www.creem.io/checkout/prod_6uq2kdi8HkQBDGtY8AgvrU/ch_3VAyCvp22XZNezIKwe4Pno"
+      }
+    }
+  },
+  "live_e2e_run_hand_results": {
+    "anker_65w_gan_charger_B09C5RG6KV": {
+      "ok": true,
+      "data_provenance": {
+        "product": "wholesale_bazaar_payload",
+        "hts": "live_usitc_hts_api",
+        "fx": "verified_cache_frankfurter_fx",
+        "reviews": "user_or_bazaar_supplied"
+      },
+      "product": {
+        "title": "Anker 65W Max 3-Port USB C Charger Block, Compact Foldable Phone Charger",
+        "asin": "B09C5RG6KV",
+        "preset_id": null,
+        "category": "consumer_electronics",
+        "retail_price_usd": 29.99,
+        "fob_usd": 6.2,
+        "unit_weight_kg": 0.16,
+        "dimensions_in": [
+          4.2,
+          2.8,
+          1.5
+        ],
+        "order_qty": 1000,
+        "monthly_units": 900,
+        "rating": 4.7,
+        "review_count": 23077
+      },
+      "hts_classification": {
+        "hts_code": "8504.40.40.00",
+        "description": "Speed drive controllers for electric motors",
+        "mfn_rate_pct": 0.0,
+        "usitc_live_rows_count": 15,
+        "usitc_cache_hit": false,
+        "usitc_query_used": "8504.40",
+        "sample_usitc_rows": [
+          {
+            "htsno": "8504.40",
+            "description": "Static converters:",
+            "general": "",
+            "mfn_rate": null,
+            "special": "",
+            "other": "",
+            "indent": 1,
+            "units": []
+          },
+          {
+            "htsno": "8504.40.40.00",
+            "description": "Speed drive controllers for electric motors",
+            "general": "Free",
+            "mfn_rate": 0.0,
+            "special": "",
+            "other": "35%",
+            "indent": 2,
+            "units": [
+              "No."
+            ]
+          },
+          {
+            "htsno": "8504.40.60",
+            "description": "Suitable for physical incorporation into automatic data processing machines or units thereof of heading 8471",
+            "general": "Free",
+            "mfn_rate": 0.0,
+            "special": "",
+            "other": "35%",
+            "indent": 3,
+            "units": []
+          }
+        ]
+      },
+      "best_route": {
+        "route_id": "MX-Truck-USMCA",
+        "label": "Mexico (Monterrey/Tijuana) -> US Nearshore Truck (USMCA)",
+        "origin_country": "MX",
+        "destination_country": "US",
+        "transport_mode": "truck_usmca",
+        "usmca_qualified": true,
+        "is_baseline": false,
+        "transit_days_min": 4,
+        "transit_days_max": 8,
+        "transit_days_mid": 6.0,
+        "recommended_moq": 1000,
+        "unit_fob_usd": 7.32,
+        "unit_freight_usd": 0.15,
+        "unit_insurance_usd": 0.02,
+        "unit_broker_drayage_usd": 0.2,
+        "duty_breakdown": {
+          "base_mfn_rate_pct": 0.0,
+          "section_301_rate_pct": 0.0,
+          "section_301_list": null,
+          "reciprocal_2026_rate_pct": 0.0,
+          "total_duty_rate_pct": 0.0,
+          "base_mfn_usd": 0.0,
+          "section_301_usd": 0.0,
+          "reciprocal_2026_usd": 0.0,
+          "total_duty_usd": 0.0,
+          "mpf_usd": 0.0,
+          "shipment_mpf_usd": 0.0,
+          "hmf_usd": 0.0,
+          "vat_gst_rate_pct": 0.0,
+          "vat_gst_usd": 0.0
+        },
+        "landed_cost_usd": 7.69,
+        "estimated_channel_fees_usd": 11.43,
+        "net_profit_usd": 10.87,
+        "net_margin_pct": 36.25,
+        "section_321_cn_hk_warning": null,
+        "warnings": [],
+        "savings_vs_cn_baseline_usd": 1.89,
+        "annual_savings_vs_cn_baseline_usd": 20412.0,
+        "rank": 1
+      },
+      "baseline_landed_cost_usd": 9.58,
+      "review_summary": {
+        "total_reviews_input": 10,
+        "negative_reviews_analyzed": 1,
+        "active_bucket_count": 4
+      },
+      "radar_score": 100,
+      "verdict": "GO_LAUNCH",
+      "attestation_sha256": "d1d9c8b4cee7b6310833c67c4827bda97dae9d99568cd36ef693d1186422c51c"
+    },
+    "stanley_40oz_tumbler_B0CP9Z1S51": {
+      "ok": true,
+      "data_provenance": {
+        "product": "wholesale_bazaar_payload",
+        "hts": "live_usitc_hts_api",
+        "fx": "verified_cache_frankfurter_fx",
+        "reviews": "none_supplied"
+      },
+      "product": {
+        "title": "STANLEY Quencher H2.0 Flow State Tumbler, 40 oz, Black 2.0",
+        "asin": "B0CP9Z1S51",
+        "preset_id": null,
+        "category": "home_kitchen",
+        "retail_price_usd": 45.0,
+        "fob_usd": 6.8,
+        "unit_weight_kg": 0.65,
+        "dimensions_in": [
+          10.6,
+          5.8,
+          4.2
+        ],
+        "order_qty": 1000,
+        "monthly_units": 1200,
+        "rating": 4.7,
+        "review_count": 208435
+      },
+      "hts_classification": {
+        "hts_code": "9617.00.10.00",
+        "description": "Having a capacity not exceeding 1 liter",
+        "mfn_rate_pct": 7.2,
+        "usitc_live_rows_count": 9,
+        "usitc_cache_hit": false,
+        "usitc_query_used": "9617.00",
+        "sample_usitc_rows": [
+          {
+            "htsno": "9617.00",
+            "description": "Vacuum flasks and other vacuum vessels, complete; parts thereof other than glass inners:",
+            "general": "",
+            "mfn_rate": null,
+            "special": "",
+            "other": "",
+            "indent": 0,
+            "units": []
+          },
+          {
+            "htsno": "9617.00.10.00",
+            "description": "Having a capacity not exceeding 1 liter",
+            "general": "7.2%",
+            "mfn_rate": 0.072,
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "55.5%",
+            "indent": 2,
+            "units": [
+              "No."
+            ]
+          },
+          {
+            "htsno": "9617.00.30.00",
+            "description": "Having a capacity exceeding 1 liter but not exceeding 2 liters",
+            "general": "6.9%",
+            "mfn_rate": 0.069,
+            "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+            "other": "52%",
+            "indent": 2,
+            "units": [
+              "No."
+            ]
+          }
+        ]
+      },
+      "best_route": {
+        "route_id": "MX-Truck-USMCA",
+        "label": "Mexico (Monterrey/Tijuana) -> US Nearshore Truck (USMCA)",
+        "origin_country": "MX",
+        "destination_country": "US",
+        "transport_mode": "truck_usmca",
+        "usmca_qualified": true,
+        "is_baseline": false,
+        "transit_days_min": 4,
+        "transit_days_max": 8,
+        "transit_days_mid": 6.0,
+        "recommended_moq": 1000,
+        "unit_fob_usd": 8.02,
+        "unit_freight_usd": 0.62,
+        "unit_insurance_usd": 0.03,
+        "unit_broker_drayage_usd": 0.2,
+        "duty_breakdown": {
+          "base_mfn_rate_pct": 0.0,
+          "section_301_rate_pct": 0.0,
+          "section_301_list": null,
+          "reciprocal_2026_rate_pct": 0.0,
+          "total_duty_rate_pct": 0.0,
+          "base_mfn_usd": 0.0,
+          "section_301_usd": 0.0,
+          "reciprocal_2026_usd": 0.0,
+          "total_duty_usd": 0.0,
+          "mpf_usd": 0.0,
+          "shipment_mpf_usd": 0.0,
+          "hmf_usd": 0.0,
+          "vat_gst_rate_pct": 0.0,
+          "vat_gst_usd": 0.0
+        },
+        "landed_cost_usd": 8.86,
+        "estimated_channel_fees_usd": 20.48,
+        "net_profit_usd": 15.66,
+        "net_margin_pct": 34.8,
+        "section_321_cn_hk_warning": null,
+        "warnings": [],
+        "savings_vs_cn_baseline_usd": 1.6,
+        "annual_savings_vs_cn_baseline_usd": 23040.0,
+        "rank": 1
+      },
+      "baseline_landed_cost_usd": 10.46,
+      "radar_score": 94,
+      "verdict": "GO_LAUNCH",
+      "attestation_sha256": "c7f2bd57862be9ce3426ac05cb178719274377b2af174c50f1ef175b7287d476"
+    }
+  }
+}

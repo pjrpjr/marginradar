@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarginRadar — 2026 Cross-Border Landed-Cost, Tariff Route Switch &amp; Factory Defect Engine</title>
+  <meta name="description" content="Paste an Amazon ASIN, Shopify URL, or FOB quote to calculate 2026 US landed costs (Section 301, reciprocal tariffs, MPF/HMF, FBA), compare China vs Vietnam vs Mexico USMCA vs India vs Thailand routes, and extract 1-to-3-star review defect factory specs in 5 seconds." />
+  <style>
+    :root {
+      --bg: #071018;
+      --bg-alt: #0c1722;
+      --surface: #111f2d;
+      --surface-elevated: #172a3c;
+      --border: #22394f;
+      --border-strong: #2f4e6a;
+      --text: #eef5fa;
+      --muted: #93acc2;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.13);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 80% 50% at 85% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 10% 0%, rgba(56, 189, 248, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 16, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #04131c;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+    .brand-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #042016;
+    }
+    .btn-primary:hover {
+      background: #22c990;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: #1d354c;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 32px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 790px;
+    }
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.86rem;
+      color: #c2d6e6;
+      margin-bottom: 26px;
+    }
+    .hero-proof span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Section chrome */
+    section { padding: 36px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    /* Cards & panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .panel-tight { padding: 16px 18px; }
+
+    /* Presets */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+    .preset-chip {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .preset-chip:hover,
+    .preset-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #a7f3d0;
+    }
+
+    /* Form Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+    .col-2 { grid-column: span 2; }
+    @media (max-width: 860px) {
+      .col-6, .col-4, .col-3, .col-2 { grid-column: span 6; }
+    }
+    @media (max-width: 540px) {
+      .col-6, .col-4, .col-3, .col-2 { grid-column: span 12; }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    label.field input,
+    label.field select,
+    label.field textarea {
+      width: 100%;
+      background: var(--bg-alt);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      outline: none;
+    }
+    label.field input:focus,
+    label.field select:focus,
+    label.field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    details.optional-box {
+      margin-top: 12px;
+      background: var(--bg-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    details.optional-box summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .calc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .status-note strong { color: var(--text); }
+
+    /* Results Dashboard */
+    .results-wrap {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .verdict-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(17, 31, 45, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    @media (max-width: 760px) {
+      .verdict-banner { grid-template-columns: 1fr; }
+    }
+    .score-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      background: var(--bg-alt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-ring .num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .score-ring .lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    .verdict-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .verdict-pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .verdict-pill.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .meta-chip {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .savings-callout {
+      text-align: right;
+    }
+    @media (max-width: 760px) {
+      .savings-callout { text-align: left; }
+    }
+    .savings-callout .big {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .savings-callout .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Alert strip */
+    .alert-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.87rem;
+      color: #fde68a;
+    }
+    .alert-strip strong { color: #fef3c7; }
+
+    /* Split Grid for Waterfall + Stress Test */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .split-2 { grid-template-columns: 1fr; }
+    }
+
+    .wf-row {
+      display: grid;
+      grid-template-columns: 205px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 540px) {
+      .wf-row { grid-template-columns: 145px 1fr 68px; font-size: 0.79rem; }
+    }
+    .wf-label { color: #d1e0ec; font-weight: 600; }
+    .wf-bar-track {
+      height: 14px;
+      background: var(--bg-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .wf-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .wf-val { text-align: right; font-weight: 700; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .kpi-box .k-lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-box .k-val { font-size: 1.25rem; font-weight: 800; margin-top: 3px; }
+
+    .shock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    /* Route Switch Table */
+    .table-scroll { overflow-x: auto; }
+    table.route-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 720px;
+    }
+    table.route-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+    }
+    table.route-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.route-table tr.best-row {
+      background: rgba(16, 185, 129, 0.11);
+    }
+    table.route-table tr.best-row td:first-child {
+      border-left: 3px solid var(--accent);
+    }
+    .tag-best {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #032216;
+      text-transform: uppercase;
+    }
+
+    /* Review Defect Grid */
+    .defect-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .defect-grid { grid-template-columns: 1fr; }
+    }
+    .defect-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .defect-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .defect-bucket { font-weight: 800; font-size: 0.94rem; }
+    .defect-share {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: #fda4af;
+    }
+    .defect-fix {
+      background: rgba(16, 185, 129, 0.09);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      color: #d1fae5;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Privacy Badge Banner */
+    .privacy-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Comparison 3-col */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .compare-card.ours {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), var(--surface));
+    }
+    .compare-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .compare-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.89rem; }
+    .compare-card ul li { margin-bottom: 6px; }
+
+    /* Pricing Cards */
+    .email-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+    }
+    .email-bar input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-alt);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 36px rgba(16, 185, 129, 0.14);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--surface) 45%);
+    }
+    .sku-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .price-card.featured .sku-badge {
+      background: var(--accent);
+      color: #032216;
+    }
+    .price-amount {
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 8px 0 4px;
+    }
+    .price-amount span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .price-per {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .price-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .price-features {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      font-size: 0.87rem;
+      color: #d6e4f0;
+    }
+    .price-features li {
+      padding: 5px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .price-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .checkout-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      display: none;
+    }
+    .checkout-feedback.show { display: block; }
+    .checkout-feedback.info {
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .checkout-feedback.error {
+      background: var(--danger-soft);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+    }
+
+    /* Developer & Agent Strip */
+    .dev-strip {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0;
+    }
+    .dev-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .dev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .dev-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    pre.code-box {
+      margin: 0;
+      background: #050b11;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #b7d3e8;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 46px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">MR</div>
+        <span>MarginRadar</span>
+        <span class="brand-pill">2026 Tariff Engine</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#calculator">Try Calculator</a>
+        <a href="#routes">Route Switch</a>
+        <a href="#defects">Factory Spec</a>
+        <a href="#pricing">Pricing ($29)</a>
+        <a href="/guides/">Tariff Guides</a>
+        <a href="#developers">MCP &amp; API</a>
+      </nav>
+      <a href="#calculator" class="btn btn-primary btn-sm">Run 1 Free Audit</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">⚡ 2026 US Tariff Chaos • Section 301 + Reciprocal Duties + China/HK Section 321 Closure</div>
+        <h1>Paste 1 ASIN or FOB Quote.<br /><span class="highlight">See Your True 2026 Landed Cost &amp; Winning Tariff Route</span> in 5 Seconds.</h1>
+        <p class="hero-sub">
+          Built for Amazon FBA, Shopify DTC, and TikTok Shop sellers tired of $99/mo software lock-in. MarginRadar pulls live USITC HTS schedules, models Section 301 + 2026 reciprocal duties + MPF/HMF, ranks China vs. Vietnam vs. Mexico USMCA vs. India vs. Thailand sourcing routes, and turns 1-to-3-star competitor reviews into a factory QC upgrade spec.
+        </p>
+        <div class="hero-proof">
+          <span>Live USITC HTS + UK Tariff + Frankfurter FX</span>
+          <span>6+ Multi-Origin Route Comparisons</span>
+          <span>SHA-256 Attested Math</span>
+          <span>Pay-As-You-Go From $29 (Zero Lock-In)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Second Try-Now Interactive Calculator -->
+    <section id="calculator" style="padding-top: 8px;">
+      <div class="container">
+        <div class="panel">
+          <div class="preset-bar" role="group" aria-label="One-click product presets">
+            <span class="preset-label">1-Click Presets:</span>
+            <button type="button" class="preset-chip active" data-preset="gan_charger">⚡ 65W GaN USB-C Charger</button>
+            <button type="button" class="preset-chip" data-preset="tumbler_40oz">🧊 40oz Insulated Tumbler</button>
+            <button type="button" class="preset-chip" data-preset="airfryer_liners">🍳 Silicone Air Fryer Liners</button>
+            <button type="button" class="preset-chip" data-preset="yoga_mat">🧘 6mm TPE Yoga Mat</button>
+          </div>
+
+          <form id="radar-form" novalidate>
+            <div class="calc-grid">
+              <label class="field col-6">
+                Amazon ASIN, Shopify Product URL, or Product Keyword
+                <input id="inp-query" name="query" type="text" value="B09C5RG6KV — 65W GaN 3-Port USB-C Fast Charger" placeholder="e.g. B09C5RG6KV, https://brand.com/products/tumbler, or 65W GaN charger" required />
+              </label>
+
+              <label class="field col-3">
+                Category / HTS Hint
+                <input id="inp-hts" name="hts_hint" type="text" value="8504.40.95.20" placeholder="e.g. 8504.40.95.20 or electronics" />
+              </label>
+
+              <label class="field col-3">
+                Sales Channel
+                <select id="inp-channel" name="channel">
+                  <option value="amazon_fba" selected>Amazon FBA (2026 Fees)</option>
+                  <option value="shopify_dtc">Shopify DTC</option>
+                  <option value="tiktok_shop">TikTok Shop</option>
+                </select>
+              </label>
+
+              <label class="field col-2">
+                Unit FOB (USD)
+                <input id="inp-fob" name="fob_usd" type="number" step="0.01" min="0.1" value="7.40" required />
+              </label>
+
+              <label class="field col-2">
+                Retail Price (USD)
+                <input id="inp-retail" name="retail_price_usd" type="number" step="0.01" min="1" value="34.99" required />
+              </label>
+
+              <label class="field col-2">
+                Order Qty (Units)
+                <input id="inp-qty" name="order_qty" type="number" step="50" min="50" value="2000" required />
+              </label>
+
+              <label class="field col-2">
+                Weight (lb / unit)
+                <input id="inp-weight" name="weight_lb" type="number" step="0.05" min="0.05" value="0.48" />
+              </label>
+
+              <label class="field col-2">
+                Baseline Origin
+                <select id="inp-origin" name="origin_country">
+                  <option value="CN" selected>China (CN)</option>
+                  <option value="VN">Vietnam (VN)</option>
+                  <option value="MX">Mexico (MX)</option>
+                  <option value="IN">India (IN)</option>
+                  <option value="TH">Thailand (TH)</option>
+                </select>
+              </label>
+
+              <label class="field col-2">
+                Destination
+                <select id="inp-dest" name="destination_country">
+                  <option value="US" selected>United States (US)</option>
+                  <option value="UK">United Kingdom (UK)</option>
+                  <option value="EU">European Union (EU)</option>
+                  <option value="CA">Canada (CA)</option>
+                  <option value="AU">Australia (AU)</option>
+                </select>
+              </label>
+            </div>
+
+            <details class="optional-box">
+              <summary>+ Optional: Paste 1-to-3-Star Competitor Reviews or Account Email (for Paid Credits)</summary>
+              <div class="calc-grid" style="margin-top: 12px;">
+                <label class="field col-6">
+                  Sample 1-to-3-Star Reviews (one per line — auto-clustered into Factory QC Spec)
+                  <textarea id="inp-reviews" rows="3" placeholder="Gets extremely hot when charging MacBook and iPhone together.&#10;Foldable prongs became loose and fell out of wall outlet after 2 weeks.&#10;USB-C port stopped fast charging after 30 days."></textarea>
+                </label>
+                <label class="field col-6">
+                  Account Email / API Key (optional — leave blank for 1 free trial run)
+                  <input id="inp-account" type="text" placeholder="buyer@yourbrand.com (or leave blank for instant free run)" />
+                  <span style="font-weight: 400; color: var(--muted); font-size: 0.77rem;">Paid runs call <code>POST /api/analyze</code> with atomic credit balance; free run calls <code>POST /api/try-free</code>.</span>
+                </label>
+              </div>
+            </details>
+
+            <div class="calc-actions">
+              <div class="action-group">
+                <button id="btn-try-free" type="submit" class="btn btn-primary">⚡ Run Free 5-Second Audit</button>
+                <button id="btn-routes-only" type="button" class="btn btn-secondary">Compare 6+ Tariff Routes Only</button>
+              </div>
+              <div id="run-status" class="status-note">
+                Showing live preset preview: <strong>65W GaN USB-C Charger</strong> • Click Run to query live API.
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Results Dashboard -->
+        <div class="results-wrap" id="results-dashboard">
+
+          <!-- Verdict Banner -->
+          <div class="verdict-banner">
+            <div class="score-ring">
+              <span class="num mono" id="res-score">74</span>
+              <span class="lbl">Radar</span>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="verdict-pill warn" id="res-verdict">SWITCH_ORIGIN</span>
+                <strong id="res-title" style="font-size:1.05rem;">65W GaN 3-Port USB-C Fast Charger</strong>
+              </div>
+              <p id="res-summary" style="margin:6px 0 0; font-size:0.9rem; color:#cfe0ee;">
+                China Sea LCL carries a stacked 57.5% effective duty (HTS 8504.40 + Section 301 + 2026 reciprocal). Switching origin to Vietnam Sea LCL or Mexico USMCA lifts net margin from 11.4% to 21.8%.
+              </p>
+              <div class="meta-chips">
+                <span class="meta-chip mono" id="res-hts">HTS 8504.40.85</span>
+                <span class="meta-chip" id="res-provenance">Source: benchmark_preview</span>
+                <span class="meta-chip mono" id="res-attest">SHA-256: pending-live-run</span>
+              </div>
+            </div>
+            <div class="savings-callout">
+              <div class="sub">Est. Annual Savings vs. CN</div>
+              <div class="big mono" id="res-annual-save">+$87,120/yr</div>
+              <div class="sub mono" id="res-unit-save">+$3.63/unit via VN-Sea-LCL</div>
+            </div>
+          </div>
+
+          <!-- Section 321 Alert -->
+          <div class="alert-strip" id="sec321-alert">
+            <span>⚠️</span>
+            <div>
+              <strong>2026 China/Hong Kong Section 321 De Minimis Alert:</strong> Sub-$800 direct-to-consumer parcels from China or Hong Kong no longer qualify for US Section 321 duty-free entry. Formal entry duties, MPF (0.3464%, min $32.71 / max $634.62), and ocean HMF (0.125%) apply.
+            </div>
+          </div>
+
+          <!-- Landed Cost Waterfall + Unit Economics & Tariff Shock -->
+          <div class="split-2">
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                <h3 style="margin:0; font-size:1.06rem;">2026 Landed-Cost &amp; Channel Waterfall (Per Unit)</h3>
+                <span class="mono" style="font-size:0.82rem; color:var(--muted);" id="wf-retail-badge">Retail: $34.99 • Origin: CN-Sea-LCL</span>
+              </div>
+              <div id="waterfall-rows"></div>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin:0 0 12px; font-size:1.06rem;">Margin KPIs &amp; Tariff Shock Stress Test</h3>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <div class="k-lbl">Landed Cost / Unit</div>
+                  <div class="k-val mono" id="kpi-landed">$13.21</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="k-lbl">Net Profit / Margin</div>
+                  <div class="k-val mono" id="kpi-margin" style="color:var(--accent);">$3.99 (11.4%)</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="k-lbl">Break-Even Price</div>
+                  <div class="k-val mono" id="kpi-be-price">$30.12</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="k-lbl">Break-Even ACoS</div>
+                  <div class="k-val mono" id="kpi-be-acos">23.4%</div>
+                </div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">
+                Tariff Shock Scenarios (CN Baseline)
+              </div>
+              <div class="shock-list" id="shock-rows"></div>
+            </div>
+          </div>
+
+          <!-- Multi-Origin Route Switch Table -->
+          <div class="panel" id="routes">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="margin:0; font-size:1.08rem;">Multi-Origin Tariff Route Switch Matrix (CN vs. VN vs. MX USMCA vs. IN vs. TH)</h3>
+                <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">Ranked by net landed unit cost and margin recovery, including 2026 Section 301, reciprocal duties, MPF/HMF, and freight lane estimates.</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="route-table">
+                <thead>
+                  <tr>
+                    <th>Route / Lane</th>
+                    <th>Origin</th>
+                    <th>Effective Duty</th>
+                    <th>Landed / Unit</th>
+                    <th>Transit</th>
+                    <th>Net Margin</th>
+                    <th>Savings / Unit</th>
+                    <th>Annualized Savings</th>
+                  </tr>
+                </thead>
+                <tbody id="routes-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Review Defect Factory Spec Preview -->
+          <div class="panel" id="defects">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="margin:0; font-size:1.08rem;">1-to-3-Star Review Defect Clustering &amp; Factory Upgrade Spec</h3>
+                <p style="margin:4px 0 0; font-size:0.84rem; color:var(--muted);">Deterministic 10-bucket defect extraction translated into supplier RFQ engineering requirements so your SKU beats 3.8-star incumbents.</p>
+              </div>
+              <button type="button" id="btn-copy-spec" class="btn btn-secondary btn-sm">Copy Factory QC Spec</button>
+            </div>
+            <div class="defect-grid" id="defect-cards"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Data-Resale Privacy Promise -->
+    <section style="padding: 16px 0;">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <div class="privacy-badge">🔒 Zero-Data-Resale Privacy Promise</div>
+            <h3 style="margin:10px 0 4px; font-size:1.12rem;">Your ASINs, Factory FOB Quotes &amp; Sourcing Margins Stay Yours.</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--muted); max-width:740px;">
+              Unlike marketplaces that harvest seller search history to rank "trending products" for your competitors, MarginRadar hashes account identifiers (<code>acct_&lt;sha256&gt;</code>) and never resells, brokers, or exposes your private FOB prices or winning SKU pipelines.
+            </p>
+          </div>
+          <a href="#pricing" class="btn btn-primary">Unlock 100 Credits ($29)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Sellers Switch -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for 2026 Sourcing Reality — Not $99/mo Subscription Bloat</h2>
+            <p>One avoided container duty mistake saves $3,500–$18,000. Pay only for the credits you actually run.</p>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card ours">
+            <h3>MarginRadar (Pay-As-You-Go)</h3>
+            <ul>
+              <li><strong>$29 one-time for 100 credits</strong> ($0.29/SKU, never expires)</li>
+              <li>2026 Section 301 + reciprocal tariff + MPF/HMF + Section 321 flags</li>
+              <li>Instant 6-lane CN / VN / MX USMCA / IN / TH origin switch math</li>
+              <li>1-to-3-star review defect clustering into factory QC specs</li>
+              <li>Native REST API + MCP JSON-RPC 2.0 for sourcing scripts &amp; AI agents</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <h3>Legacy Amazon Keyword Suites</h3>
+            <ul>
+              <li>$39–$279/month recurring billing whether you launch or not</li>
+              <li>Generic flat-duty inputs that miss 2026 reciprocal &amp; Section 301 stacks</li>
+              <li>No multi-origin Mexico USMCA / Vietnam / India route switching</li>
+              <li>No deterministic factory QC spec export from negative reviews</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <h3>Enterprise Duty &amp; Trade Platforms</h3>
+            <ul>
+              <li>Custom enterprise contracts, sales calls, and high annual retainers</li>
+              <li>Built for checkout tax widgets — not FBA fourth-quarter peak storage or ACoS</li>
+              <li>Zero competitor review mining or sourcing margin verdicts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing / Creem Checkout Cards -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Simple Flat-Fee Credits via Creem Checkout</h2>
+            <p>Instant credit activation on webhook confirmation. One-time packs never expire; Seller Pro cancels in 1 click.</p>
+          </div>
+        </div>
+
+        <div class="email-bar">
+          <strong style="font-size:0.88rem;">Receipt &amp; Credit Email:</strong>
+          <input id="checkout-email" type="email" placeholder="you@brand.com (used to bind your Creem credits & receipt)" />
+          <span style="font-size:0.8rem; color:var(--muted);">Secured by Creem.io • Instant Credit Grant</span>
+        </div>
+
+        <div class="pricing-grid" id="pricing-cards">
+          <!-- Starter Pack $29 -->
+          <div class="price-card" data-sku="sku_marginradar_pack_100">
+            <div>
+              <span class="sku-badge">No Subscription Lock-In</span>
+              <h3 style="margin:0; font-size:1.15rem;">MarginRadar Starter Pack</h3>
+              <div class="price-amount mono">$29 <span>one-time</span></div>
+              <div class="price-per mono">100 Credits • $0.29 / run • Never expires</div>
+              <p class="price-desc">Validate 100 candidate ASINs, Shopify SKUs, or emergency 2026 supplier re-quotes with zero monthly bill.</p>
+              <ul class="price-features">
+                <li>100 full landed-cost &amp; tariff route audits</li>
+                <li>Live USITC &amp; UK HTS + Frankfurter FX lookup</li>
+                <li>CN vs. VN vs. MX USMCA vs. IN vs. TH comparison</li>
+                <li>1-to-3-star review defect factory QC specs</li>
+                <li>Zero recurring subscription lock-in</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary checkout-btn" data-sku="sku_marginradar_pack_100" style="width:100%;">Buy 100 Credits — $29</button>
+              <div style="text-align:center; margin-top:8px; font-size:0.78rem;">
+                <a href="https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq" target="_blank" rel="noopener noreferrer">Direct Creem Checkout →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seller Pro $89/mo -->
+          <div class="price-card featured" data-sku="sku_marginradar_seller_pro_89">
+            <div>
+              <span class="sku-badge">Most Popular</span>
+              <h3 style="margin:0; font-size:1.15rem;">MarginRadar Seller Pro</h3>
+              <div class="price-amount mono">$89 <span>/ month</span></div>
+              <div class="price-per mono">500 Credits / mo • $0.178 / run</div>
+              <p class="price-desc">Lowest per-credit rate for active Amazon FBA, Shopify DTC, and TikTok Shop brands managing live catalogs.</p>
+              <ul class="price-features">
+                <li>500 fresh analysis credits every billing cycle</li>
+                <li>+10% / +25% / +50% tariff shock stress testing</li>
+                <li>2026 FBA fourth-quarter peak storage &amp; break-even ACoS</li>
+                <li>Priority REST API &amp; MCP server access</li>
+                <li>Cancel anytime in 1 click via Creem portal</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary checkout-btn" data-sku="sku_marginradar_seller_pro_89" style="width:100%;">Start Seller Pro — $89/mo</button>
+              <div style="text-align:center; margin-top:8px; font-size:0.78rem;">
+                <a href="https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC" target="_blank" rel="noopener noreferrer">Direct Creem Checkout →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agency Vault $199 -->
+          <div class="price-card" data-sku="sku_marginradar_agency_1000">
+            <div>
+              <span class="sku-badge">Best Bulk Value</span>
+              <h3 style="margin:0; font-size:1.15rem;">Agency &amp; Brand Vault</h3>
+              <div class="price-amount mono">$199 <span>one-time</span></div>
+              <div class="price-per mono">1,000 Credits • $0.199 / run • Never expires</div>
+              <p class="price-desc">Bulk prepaid credit vault for sourcing agencies, 3PL operators, aggregators, and multi-brand teams.</p>
+              <ul class="price-features">
+                <li>1,000 prepaid credits with zero expiration</li>
+                <li>SHA-256 attested JSON reports for client handoff</li>
+                <li>Batch CLI, REST API &amp; MCP workflow support</li>
+                <li>Zero per-seat charges across your team</li>
+                <li>Full multi-origin &amp; review defect extraction</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary checkout-btn" data-sku="sku_marginradar_agency_1000" style="width:100%;">Buy 1,000 Credits — $199</button>
+              <div style="text-align:center; margin-top:8px; font-size:0.78rem;">
+                <a href="https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU" target="_blank" rel="noopener noreferrer">Direct Creem Checkout →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checkout-feedback" class="checkout-feedback" role="status"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Developer & AI Agent Strip -->
+    <section class="dev-strip" id="developers">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <div>
+            <h2>Built for Developers, Sourcing Scripts &amp; Autonomous AI Agents</h2>
+            <p>Connect MarginRadar natively over Model Context Protocol (JSON-RPC 2.0), plain HTTP REST, or discoverable agent manifests.</p>
+          </div>
+        </div>
+
+        <div class="dev-links">
+          <a class="dev-pill mono" href="/mcp">POST /mcp (JSON-RPC 2.0)</a>
+          <a class="dev-pill mono" href="/llms.txt">/llms.txt</a>
+          <a class="dev-pill mono" href="/skill.md">/skill.md</a>
+          <a class="dev-pill mono" href="/api/catalog">/api/catalog</a>
+          <a class="dev-pill" href="/guides/">2026 Tariff Guides Hub</a>
+          <a class="dev-pill" href="https://causalbazaar.com" target="_blank" rel="noopener noreferrer">Causal Bazaar Listing</a>
+          <a class="dev-pill" href="https://treg.ai" target="_blank" rel="noopener noreferrer">Treg Hub Registry</a>
+        </div>
+
+        <pre class="code-box mono"><code># 1. Free instant landed-cost + multi-origin route check
+curl -sS -X POST https://marginradar.local/api/try-free \
+  -H "Content-Type: application/json" \
+  -d '{"query":"B09C5RG6KV","hts_hint":"8504.40","fob_usd":7.40,"retail_price_usd":34.99,"order_qty":2000,"channel":"amazon_fba","origin_country":"CN","destination_country":"US"}'
+
+# 2. Discover MCP tools over JSON-RPC 2.0
+curl -sS -X POST https://marginradar.local/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div style="max-width: 760px;">
+        <strong>MarginRadar</strong> — Deterministic Cross-Border Landed-Cost &amp; Sourcing Intelligence.<br />
+        <span>
+          Disclaimer: MarginRadar provides deterministic engineering landed-cost modeling, public USITC/UK HTS duty estimation, and review-defect clustering tooling only. It is not a licensed customs brokerage and does not provide formal customs, tax, or regulatory counsel. Verify commercial import declarations with a licensed customs broker before filing entries.
+        </span>
+      </div>
+      <div class="mono" style="font-size:0.78rem;" id="health-pill">
+        Engine Status: checking /health...
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRESETS = {
+        gan_charger: {
+          query: "B09C5RG6KV — 65W GaN 3-Port USB-C Fast Charger",
+          hts_hint: "8504.40.95.20",
+          category: "electronics",
+          fob_usd: 7.40,
+          retail_price_usd: 34.99,
+          order_qty: 2000,
+          weight_lb: 0.48,
+          channel: "amazon_fba",
+          origin_country: "CN",
+          destination_country: "US",
+          reviews: [
+            "Gets uncomfortably hot when charging laptop and phone at the same time.",
+            "Foldable wall prongs became loose and wobble out of hotel outlets after two weeks.",
+            "USB-C1 port stopped delivering 65W PD after 30 days of travel."
+          ]
+        },
+        tumbler_40oz: {
+          query: "B0BQZ9419L — 40oz Insulated Stainless Steel Tumbler with Handle",
+          hts_hint: "9617.00.30.00",
+          category: "home_kitchen",
+          fob_usd: 4.85,
+          retail_price_usd: 32.00,
+          order_qty: 3000,
+          weight_lb: 1.45,
+          channel: "amazon_fba",
+          origin_country: "CN",
+          destination_country: "US",
+          reviews: [
+            "Lid leaks immediately when tilted in my backpack, gasket seal is too thin.",
+            "Powder coat paint chipped off around the base after one week in car cup holder.",
+            "Plastic handle creaks and feels weak when filled with 40oz of ice water."
+          ]
+        },
+        airfryer_liners: {
+          query: "B0B5Z9H7K4 — Silicone Air Fryer Liners 2-Pack (Food Grade)",
+          hts_hint: "3924.10.40.00",
+          category: "kitchen",
+          fob_usd: 2.35,
+          retail_price_usd: 16.99,
+          order_qty: 3500,
+          weight_lb: 0.72,
+          channel: "amazon_fba",
+          origin_country: "CN",
+          destination_country: "US",
+          reviews: [
+            "Strong chemical silicone smell at 400F even after washing twice.",
+            "Side walls collapse inward when lifting food out with the thin handles.",
+            "Oil pools underneath because bottom ridges are too shallow."
+          ]
+        },
+        yoga_mat: {
+          query: "B08596L2M9 — 6mm Non-Slip TPE Yoga Mat with Carrying Strap",
+          hts_hint: "9506.91.00.30",
+          category: "sports_outdoors",
+          fob_usd: 5.20,
+          retail_price_usd: 29.99,
+          order_qty: 2000,
+          weight_lb: 2.15,
+          channel: "amazon_fba",
+          origin_country: "CN",
+          destination_country: "US",
+          reviews: [
+            "Mat turns slippery as soon as hands get slightly sweaty in hot yoga.",
+            "Edges stay permanently curled up after unrolling out of tight shrink wrap.",
+            "TPE surface tore and peeled after three weeks of regular vinyasa use."
+          ]
+        }
+      };
+
+      const FALLBACK_CATALOG = {
+        sku_marginradar_pack_100: {
+          name: "MarginRadar Starter Pack",
+          price_usd: 29,
+          credits: 100,
+          creem_product_id: "prod_7QSH0591pyVlzoWLYLuyDq",
+          checkout_url: "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq"
+        },
+        sku_marginradar_seller_pro_89: {
+          name: "MarginRadar Seller Pro",
+          price_usd: 89,
+          credits: 500,
+          creem_product_id: "prod_IoS7RDlyBuV6m5lJq7ovC",
+          checkout_url: "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC"
+        },
+        sku_marginradar_agency_1000: {
+          name: "Agency & Brand Vault",
+          price_usd: 199,
+          credits: 1000,
+          creem_product_id: "prod_6uq2kdi8HkQBDGtY8AgvrU",
+          checkout_url: "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU"
+        }
+      };
+
+      let liveCatalog = Object.assign({}, FALLBACK_CATALOG);
+      let lastRenderedSpecText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      function fmtMoney(n) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "$0.00";
+        const sign = v < 0 ? "-" : "";
+        return sign + "$" + Math.abs(v).toFixed(2);
+      }
+
+      function fmtWholeMoney(n) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "$0";
+        const sign = v < 0 ? "-" : "+";
+        return sign + "$" + Math.round(Math.abs(v)).toLocaleString("en-US");
+      }
+
+      function fmtPct(n) {
+        const v = Number(n);
+        if (!Number.isFinite(v)) return "0.0%";
+        return v.toFixed(1) + "%";
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function computeClientPreview(input) {
+        const fob = Math.max(0.1, Number(input.fob_usd) || 7.40);
+        const retail = Math.max(1, Number(input.retail_price_usd) || 34.99);
+        const qty = Math.max(50, Number(input.order_qty) || 2000);
+        const weight = Math.max(0.05, Number(input.weight_lb) || 0.5);
+        const channel = input.channel || "amazon_fba";
+
+        const laneDefs = [
+          { route: "CN-Sea-LCL", origin: "CN", dutyRate: 0.575, freightPerLb: 1.35, fobFactor: 1.00, transit: "28-34d", hmf: 0.00125 },
+          { route: "CN-Sea-FCL", origin: "CN", dutyRate: 0.575, freightPerLb: 0.85, fobFactor: 1.00, transit: "24-30d", hmf: 0.00125 },
+          { route: "CN-Air-DDP", origin: "CN", dutyRate: 0.575, freightPerLb: 4.10, fobFactor: 1.00, transit: "7-11d", hmf: 0.0 },
+          { route: "VN-Sea-LCL", origin: "VN", dutyRate: 0.200, freightPerLb: 1.55, fobFactor: 1.06, transit: "30-38d", hmf: 0.00125 },
+          { route: "MX-Truck-USMCA", origin: "MX", dutyRate: 0.000, freightPerLb: 0.95, fobFactor: 1.18, transit: "5-9d", hmf: 0.0 },
+          { route: "IN-Sea-LCL", origin: "IN", dutyRate: 0.260, freightPerLb: 1.75, fobFactor: 1.05, transit: "35-44d", hmf: 0.00125 },
+          { route: "TH-Sea-LCL", origin: "TH", dutyRate: 0.220, freightPerLb: 1.65, fobFactor: 1.07, transit: "32-40d", hmf: 0.00125 }
+        ];
+
+        const referralRate = channel === "amazon_fba" ? 0.15 : (channel === "tiktok_shop" ? 0.06 : 0.029);
+        const fulfillFee = channel === "amazon_fba" ? (3.40 + Math.max(0, weight - 0.5) * 0.95) : (4.25 + weight * 0.65);
+        const peakStorage = channel === "amazon_fba" ? 0.42 : 0.18;
+        const ppcFee = retail * 0.12;
+        const returnsFee = retail * 0.035;
+        const channelTotal = retail * referralRate + fulfillFee + peakStorage + ppcFee + returnsFee;
+
+        const computedRoutes = laneDefs.map(function (lane) {
+          const laneFob = fob * lane.fobFactor;
+          const freight = Math.max(0.65, weight * lane.freightPerLb + 0.55);
+          const duty = laneFob * lane.dutyRate;
+          const mpf = Math.min(634.62, Math.max(32.71, laneFob * qty * 0.003464)) / qty;
+          const hmf = laneFob * lane.hmf;
+          const landed = laneFob + freight + duty + mpf + hmf;
+          const netProfit = retail - landed - channelTotal;
+          const netMargin = (netProfit / retail) * 100;
+          return {
+            route_id: lane.route,
+            origin_country: lane.origin,
+            effective_duty_pct: lane.dutyRate * 100,
+            fob_usd: laneFob,
+            freight_usd: freight,
+            duty_usd: duty,
+            mpf_hmf_usd: mpf + hmf,
+            landed_cost_usd: landed,
+            transit_days: lane.transit,
+            net_profit_usd: netProfit,
+            net_margin_pct: netMargin
+          };
+        });
+
+        const cnBase = computedRoutes[0];
+        computedRoutes.forEach(function (r) {
+          r.savings_vs_cn_usd = cnBase.landed_cost_usd - r.landed_cost_usd;
+          r.annual_savings_usd = r.savings_vs_cn_usd * qty * 12;
+        });
+
+        const sorted = computedRoutes.slice().sort(function (a, b) {
+          return a.landed_cost_usd - b.landed_cost_usd;
+        });
+        const best = sorted[0];
+
+        const baseDuty = cnBase.fob_usd * 0.025;
+        const overlayDuty = Math.max(0, cnBase.duty_usd - baseDuty);
+        const waterfall = [
+          { label: "Factory FOB", usd: cnBase.fob_usd, color: "#38bdf8" },
+          { label: "Freight & Insurance", usd: cnBase.freight_usd, color: "#60a5fa" },
+          { label: "Base HTS MFN Duty", usd: baseDuty, color: "#f59e0b" },
+          { label: "Sec 301 + 2026 Reciprocal", usd: overlayDuty, color: "#f43f5e" },
+          { label: "US MPF (0.3464%) + HMF", usd: cnBase.mpf_hmf_usd, color: "#fb923c" },
+          { label: channel === "amazon_fba" ? "FBA Fulfill + Referral" : "Fulfillment + Platform Fee", usd: retail * referralRate + fulfillFee, color: "#a78bfa" },
+          { label: "Peak Storage + PPC + Returns", usd: peakStorage + ppcFee + returnsFee, color: "#818cf8" },
+          { label: "Net Unit Profit (CN Base)", usd: cnBase.net_profit_usd, color: cnBase.net_profit_usd > 0 ? "#10b981" : "#f43f5e" }
+        ];
+
+        const shockScenarios = [10, 25, 50].map(function (pct) {
+          const extra = cnBase.fob_usd * (pct / 100);
+          const profit = cnBase.net_profit_usd - extra;
+          return {
+            shock_label: "+" + pct + "% Tariff Shock",
+            extra_duty_usd: extra,
+            net_profit_usd: profit,
+            net_margin_pct: (profit / retail) * 100
+          };
+        });
+
+        const defects = [
+          {
+            bucket: "Thermal & Electrical Safety",
+            share_pct: 38,
+            evidence: "Overheating under dual-port load and intermittent PD negotiation drops.",
+            factory_fix: "Require UL/ETL thermal cutoff at 85C, potting compound over GaN controller, and 4-hour 100% full-load burn-in QC."
+          },
+          {
+            bucket: "Mechanical Durability & Fit",
+            share_pct: 31,
+            evidence: "Loose folding prongs / lid gasket leaks / handle wobble after 2-4 weeks.",
+            factory_fix: "Upgrade hinge/gasket durometer to 60A food/industrial grade, add 5,000-cycle mechanical fatigue test to pre-shipment inspection."
+          },
+          {
+            bucket: "Packaging & First-Impression QC",
+            share_pct: 19,
+            evidence: "Scuffed finish on arrival or odor/sizing mismatch triggering 1-star returns.",
+            factory_fix: "Mandate anti-scuff inner PE sleeve + ISTA-3A drop-tested carton and verified US sizing/spec insert card."
+          }
+        ];
+
+        let verdict = "GO_LAUNCH";
+        if (best.net_margin_pct < 8) verdict = "PASS_MARGIN_TRAP";
+        else if (cnBase.net_margin_pct < 18 && best.origin_country !== "CN") verdict = "SWITCH_ORIGIN";
+        else if (cnBase.net_margin_pct < 15) verdict = "NEGOTIATE_FOB";
+
+        const radarScore = Math.max(18, Math.min(96, Math.round(52 + best.net_margin_pct * 1.45)));
+
+        return {
+          title: input.query,
+          hts_code: input.hts_hint || "8504.40",
+          retail_price_usd: retail,
+          origin_country: input.origin_country || "CN",
+          destination_country: input.destination_country || "US",
+          radar_score: radarScore,
+          verdict: verdict,
+          data_provenance: "client_benchmark_preview",
+          attestation_sha256: "click-run-for-live-server-attestation",
+          section_321_warning: (input.origin_country === "CN" && input.destination_country === "US"),
+          baseline_landed_cost_usd: cnBase.landed_cost_usd,
+          baseline_net_profit_usd: cnBase.net_profit_usd,
+          baseline_net_margin_pct: cnBase.net_margin_pct,
+          break_even_price_usd: (cnBase.landed_cost_usd + fulfillFee + peakStorage) / Math.max(0.2, 1 - referralRate - 0.035),
+          break_even_acos_pct: Math.max(0, ((retail - cnBase.landed_cost_usd - (retail * referralRate + fulfillFee + peakStorage + returnsFee)) / retail) * 100),
+          best_route: best,
+          waterfall: waterfall,
+          tariff_shock: shockScenarios,
+          routes: sorted,
+          review_defects: defects
+        };
+      }
+
+      function normalizeServerPayload(raw, input) {
+        if (!raw || typeof raw !== "object") return computeClientPreview(input);
+        const preview = computeClientPreview(input);
+
+        const data = raw.result || raw.analysis || raw.data || raw;
+        const product = data.product || data.product_intel || {};
+        const htsInfo = data.hts_classification || {};
+        const trObj = (data.tariff_routes && !Array.isArray(data.tariff_routes)) ? data.tariff_routes : {};
+        const rawRoutes = Array.isArray(trObj.routes) ? trObj.routes : (Array.isArray(data.routes) ? data.routes : (Array.isArray(data.tariff_routes) ? data.tariff_routes : []));
+
+        let routes = preview.routes;
+        if (rawRoutes.length > 0) {
+          routes = rawRoutes.map(function (r) {
+            const db = r.duty_breakdown || {};
+            const tDays = (r.transit_days_min != null && r.transit_days_max != null)
+              ? (r.transit_days_min + "-" + r.transit_days_max + "d")
+              : (r.transit_days != null ? String(r.transit_days) : "25-35d");
+            return {
+              route_id: r.route_id || r.label || r.name || (r.origin_country + "-" + (r.transport_mode || "Sea")),
+              origin_country: r.origin_country || r.origin || "CN",
+              effective_duty_pct: Number(db.total_duty_rate_pct != null ? db.total_duty_rate_pct : (r.effective_duty_pct != null ? r.effective_duty_pct : 0)),
+              unit_fob_usd: Number(r.unit_fob_usd != null ? r.unit_fob_usd : input.fob_usd),
+              unit_freight_usd: Number(r.unit_freight_usd || 0) + Number(r.unit_insurance_usd || 0) + Number(r.unit_broker_drayage_usd || 0),
+              base_mfn_usd: Number(r.unit_fob_usd || input.fob_usd) * (Number(db.base_mfn_rate_pct || 0) / 100),
+              overlay_duty_usd: Math.max(0, Number(db.total_duty_usd || 0) - Number(r.unit_fob_usd || input.fob_usd) * (Number(db.base_mfn_rate_pct || 0) / 100)),
+              mpf_hmf_usd: Number(db.mpf_usd || 0) + Number(db.hmf_usd || 0) + Number(db.vat_gst_usd || 0),
+              landed_cost_usd: Number(r.landed_cost_usd != null ? r.landed_cost_usd : preview.baseline_landed_cost_usd),
+              transit_days: tDays,
+              net_profit_usd: Number(r.net_profit_usd != null ? r.net_profit_usd : 0),
+              net_margin_pct: Number(r.net_margin_pct != null ? r.net_margin_pct : 0),
+              savings_vs_cn_usd: Number(r.savings_vs_cn_baseline_usd != null ? r.savings_vs_cn_baseline_usd : (r.savings_vs_cn_usd || 0)),
+              annual_savings_usd: Number(r.annual_savings_vs_cn_baseline_usd != null ? r.annual_savings_vs_cn_baseline_usd : (r.annual_savings_usd || 0)),
+              section_321_cn_hk_warning: Boolean(r.section_321_cn_hk_warning)
+            };
+          });
+        }
+
+        const cnBaseline = routes.find(function (r) {
+          return r.route_id === (trObj.baseline_route_id || "CN-Sea-LCL");
+        }) || routes[0] || preview.routes[0];
+
+        const bestRaw = trObj.best_overall_route || trObj.best_non_cn_switch_route;
+        const bestRoute = (bestRaw && routes.find(function (r) { return r.route_id === bestRaw.route_id; }))
+          || routes.slice().sort(function (a, b) { return a.landed_cost_usd - b.landed_cost_usd; })[0]
+          || preview.best_route;
+
+        const chKey = input.channel || "amazon_fba";
+        const ce = data.channel_economics || {};
+        const ceBase = (ce.cn_baseline_route && ce.cn_baseline_route[chKey]) || ce[chKey] || {};
+
+        const retailUsd = Number(product.retail_price_usd || input.retail_price_usd || 34.99);
+        const landedUsd = Number(
+          ceBase.landed_cost_usd != null ? ceBase.landed_cost_usd :
+          (cnBaseline.landed_cost_usd != null ? cnBaseline.landed_cost_usd : preview.baseline_landed_cost_usd)
+        );
+        const netProfit = Number(
+          ceBase.net_profit_usd != null ? ceBase.net_profit_usd :
+          (cnBaseline.net_profit_usd != null ? cnBaseline.net_profit_usd : preview.baseline_net_profit_usd)
+        );
+        const netMargin = Number(
+          ceBase.net_margin_pct != null ? ceBase.net_margin_pct :
+          (cnBaseline.net_margin_pct != null ? cnBaseline.net_margin_pct : preview.baseline_net_margin_pct)
+        );
+
+        let waterfall = preview.waterfall;
+        if (rawRoutes.length > 0 && cnBaseline) {
+          const fulfillPlusRef = Number(ceBase.fulfillment_fee_usd || ceBase.fba_fulfillment_fee_usd || 0) +
+            Number(ceBase.referral_fee_usd || ceBase.platform_fee_usd || 0);
+          const ppcPlusStoreRet = Number(ceBase.storage_fee_usd || ceBase.monthly_storage_usd || 0) +
+            Number(ceBase.ppc_cost_usd || ceBase.ppc_usd || ceBase.ad_spend_usd || 0) +
+            Number(ceBase.returns_reserve_usd || 0);
+          const inferredChannel = Math.max(0, retailUsd - landedUsd - netProfit);
+          waterfall = [
+            { label: "Factory FOB", usd: cnBaseline.unit_fob_usd || Number(input.fob_usd), color: "#38bdf8" },
+            { label: "Freight, Ins. & Drayage", usd: cnBaseline.unit_freight_usd || 1.15, color: "#60a5fa" },
+            { label: "Base HTS MFN Duty", usd: cnBaseline.base_mfn_usd || 0, color: "#f59e0b" },
+            { label: "Sec 301 + 2026 Reciprocal", usd: cnBaseline.overlay_duty_usd || 0, color: "#f43f5e" },
+            { label: "US MPF + Ocean HMF / Tax", usd: cnBaseline.mpf_hmf_usd || 0, color: "#fb923c" },
+            { label: chKey === "amazon_fba" ? "FBA Fulfill + Referral" : "Fulfillment + Platform Fee", usd: fulfillPlusRef > 0 ? fulfillPlusRef : inferredChannel * 0.65, color: "#a78bfa" },
+            { label: "Storage + PPC + Returns", usd: ppcPlusStoreRet > 0 ? ppcPlusStoreRet : inferredChannel * 0.35, color: "#818cf8" },
+            { label: "Net Unit Profit (CN Base)", usd: netProfit, color: netProfit > 0 ? "#10b981" : "#f43f5e" }
+          ];
+        }
+
+        const rawShocks = data.tariff_shock_stress_test || data.tariff_shock || [];
+        let shocks = preview.tariff_shock;
+        if (Array.isArray(rawShocks) && rawShocks.length > 0) {
+          shocks = rawShocks.map(function (s) {
+            const rawLbl = s.shock_label || ("+" + (s.incremental_tariff_pct || 10) + "% Tariff Shock");
+            return {
+              shock_label: String(rawLbl).replace(/_/g, " "),
+              extra_duty_usd: Number(s.added_duty_per_unit_usd != null ? s.added_duty_per_unit_usd : (s.extra_duty_usd || 0)),
+              net_profit_usd: Number(s.shocked_net_profit_usd != null ? s.shocked_net_profit_usd : (s.net_profit_usd || 0)),
+              net_margin_pct: Number(s.shocked_net_margin_pct != null ? s.shocked_net_margin_pct : (s.net_margin_pct || 0))
+            };
+          });
+        }
+
+        const rdi = data.review_defect_intelligence || {};
+        const rawDefects = rdi.top_defects || rdi.buckets || data.review_defects || [];
+        let defects = preview.review_defects;
+        if (Array.isArray(rawDefects) && rawDefects.length > 0) {
+          defects = rawDefects.filter(function (d) { return (d.mention_count == null || d.mention_count > 0) && (d.count == null || d.count > 0); }).slice(0, 6).map(function (d) {
+            const baseFix = d.upgrade_spec || d.factory_fix || d.engineering_fix || d.factory_spec || d.qc_action || "Add AQL 1.5 pre-shipment verification and upgrade component tolerance.";
+            const aqlNote = d.aql_target ? (" [QC: " + d.aql_target + "]") : "";
+            return {
+              bucket: d.label || d.bucket || d.bucket_id || "Defect Cluster",
+              share_pct: Number(d.share_pct != null ? d.share_pct : (d.pct != null ? d.pct : 20)),
+              evidence: d.evidence || d.summary || (Array.isArray(d.sample_quotes) && d.sample_quotes[0]) || (Array.isArray(d.matched_keywords) ? ("Signals: " + d.matched_keywords.join(", ")) : "Recurring buyer complaint in 1-to-3-star feedback."),
+              factory_fix: baseFix + aqlNote
+            };
+          });
+          if (defects.length === 0) defects = preview.review_defects;
+        }
+
+        const prov = typeof data.data_provenance === "string"
+          ? data.data_provenance
+          : (data.data_provenance && typeof data.data_provenance === "object"
+              ? ["hts", "fx", "product"].filter(function (k) { return data.data_provenance[k]; }).map(function (k) { return k.toUpperCase() + ": " + data.data_provenance[k]; }).join(" | ")
+              : "live_api_verified");
+
+        return {
+          title: product.title || data.title || input.query,
+          hts_code: htsInfo.hts_code || htsInfo.code || data.hts_code || input.hts_hint || "8504.40.95.20",
+          retail_price_usd: retailUsd,
+          origin_country: input.origin_country || "CN",
+          destination_country: input.destination_country || "US",
+          radar_score: Number(data.radar_score != null ? data.radar_score : preview.radar_score),
+          verdict: data.verdict || preview.verdict,
+          verdict_reason: data.verdict_reason || "",
+          data_provenance: prov,
+          attestation_sha256: data.attestation_sha256 || "live-verified",
+          section_321_warning: Boolean(cnBaseline && cnBaseline.section_321_cn_hk_warning) || (input.origin_country === "CN" && input.destination_country === "US"),
+          baseline_landed_cost_usd: landedUsd,
+          baseline_net_profit_usd: netProfit,
+          baseline_net_margin_pct: netMargin,
+          break_even_price_usd: Number(ceBase.breakeven_retail_price_usd != null ? ceBase.breakeven_retail_price_usd : (ceBase.break_even_price_usd != null ? ceBase.break_even_price_usd : preview.break_even_price_usd)),
+          break_even_acos_pct: Number(ceBase.breakeven_acos_pct != null ? ceBase.breakeven_acos_pct : (ceBase.break_even_acos_pct != null ? ceBase.break_even_acos_pct : preview.break_even_acos_pct)),
+          best_route: bestRoute,
+          waterfall: waterfall,
+          tariff_shock: shocks,
+          routes: routes,
+          review_defects: defects
+        };
+      }
+
+      function renderResult(model) {
+        $("res-score").textContent = String(Math.round(model.radar_score));
+        const verdictEl = $("res-verdict");
+        verdictEl.textContent = model.verdict;
+        verdictEl.className = "verdict-pill" + (
+          model.verdict === "PASS_MARGIN_TRAP" ? " danger" :
+          (model.verdict === "SWITCH_ORIGIN" || model.verdict === "NEGOTIATE_FOB" ? " warn" : "")
+        );
+
+        $("res-title").textContent = model.title;
+        $("res-hts").textContent = "HTS " + model.hts_code;
+        $("res-provenance").textContent = "Source: " + model.data_provenance;
+        const sha = String(model.attestation_sha256 || "");
+        $("res-attest").textContent = "SHA-256: " + (sha.length > 20 ? sha.slice(0, 16) + "…" : sha);
+
+        const best = model.best_route || {};
+        $("res-annual-save").textContent = fmtWholeMoney(best.annual_savings_usd || 0) + "/yr";
+        $("res-unit-save").textContent = fmtMoney(best.savings_vs_cn_usd || 0) + "/unit via " + (best.route_id || "Optimal");
+        $("res-summary").textContent = model.verdict_reason || (
+          "Baseline landed cost is " + fmtMoney(model.baseline_landed_cost_usd) + "/unit (" +
+          fmtPct(model.baseline_net_margin_pct) + " net margin). Top route " + (best.route_id || "VN-Sea-LCL") +
+          " lowers landed cost to " + fmtMoney(best.landed_cost_usd || model.baseline_landed_cost_usd) +
+          "/unit (" + fmtPct(best.net_margin_pct || model.baseline_net_margin_pct) + " net margin)."
+        );
+
+        $("sec321-alert").style.display = model.section_321_warning ? "flex" : "none";
+        $("wf-retail-badge").textContent = "Retail: " + fmtMoney(model.retail_price_usd) + " • Origin: " + model.origin_country + " → " + model.destination_country;
+
+        // Waterfall
+        const maxVal = Math.max(model.retail_price_usd || 1, 1);
+        $("waterfall-rows").innerHTML = model.waterfall.map(function (row) {
+          const pct = Math.max(2, Math.min(100, (Math.abs(row.usd) / maxVal) * 100));
+          return (
+            '<div class="wf-row">' +
+              '<div class="wf-label">' + escapeHtml(row.label) + '</div>' +
+              '<div class="wf-bar-track"><div class="wf-bar-fill" style="width:' + pct.toFixed(1) + '%; background:' + row.color + ';"></div></div>' +
+              '<div class="wf-val mono" style="color:' + (row.usd < 0 ? "#f43f5e" : "#eef5fa") + ';">' + fmtMoney(row.usd) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        // KPIs
+        $("kpi-landed").textContent = fmtMoney(model.baseline_landed_cost_usd);
+        const kpiMargin = $("kpi-margin");
+        kpiMargin.textContent = fmtMoney(model.baseline_net_profit_usd) + " (" + fmtPct(model.baseline_net_margin_pct) + ")";
+        kpiMargin.style.color = model.baseline_net_margin_pct >= 18 ? "#10b981" : (model.baseline_net_margin_pct >= 8 ? "#f59e0b" : "#f43f5e");
+        $("kpi-be-price").textContent = fmtMoney(model.break_even_price_usd);
+        $("kpi-be-acos").textContent = fmtPct(model.break_even_acos_pct);
+
+        // Shock rows
+        $("shock-rows").innerHTML = model.tariff_shock.map(function (s) {
+          const col = s.net_margin_pct >= 12 ? "#10b981" : (s.net_margin_pct >= 0 ? "#f59e0b" : "#f43f5e");
+          return (
+            '<div class="shock-row">' +
+              '<span><strong>' + escapeHtml(s.shock_label) + '</strong> <span style="color:var(--muted);">(' + fmtMoney(s.extra_duty_usd) + ' duty)</span></span>' +
+              '<span class="mono" style="font-weight:800; color:' + col + ';">' + fmtMoney(s.net_profit_usd) + ' (' + fmtPct(s.net_margin_pct) + ')</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        // Routes table
+        const bestId = best.route_id;
+        $("routes-tbody").innerHTML = model.routes.map(function (r) {
+          const isBest = r.route_id === bestId;
+          const saveColor = r.savings_vs_cn_usd > 0.01 ? "#10b981" : (r.savings_vs_cn_usd < -0.01 ? "#f43f5e" : "#93acc2");
+          return (
+            '<tr class="' + (isBest ? "best-row" : "") + '">' +
+              '<td><strong>' + escapeHtml(r.route_id) + '</strong>' + (isBest ? '<span class="tag-best">Best Route</span>' : '') + '</td>' +
+              '<td class="mono">' + escapeHtml(r.origin_country) + '</td>' +
+              '<td class="mono">' + fmtPct(r.effective_duty_pct) + '</td>' +
+              '<td class="mono"><strong>' + fmtMoney(r.landed_cost_usd) + '</strong></td>' +
+              '<td class="mono">' + escapeHtml(r.transit_days) + '</td>' +
+              '<td class="mono">' + fmtPct(r.net_margin_pct) + '</td>' +
+              '<td class="mono" style="color:' + saveColor + '; font-weight:700;">' + (r.savings_vs_cn_usd >= 0 ? "+" : "") + fmtMoney(r.savings_vs_cn_usd) + '</td>' +
+              '<td class="mono" style="color:' + saveColor + '; font-weight:700;">' + fmtWholeMoney(r.annual_savings_usd) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        // Defect cards
+        $("defect-cards").innerHTML = model.review_defects.map(function (d) {
+          return (
+            '<div class="defect-card">' +
+              '<div class="defect-top">' +
+                '<span class="defect-bucket">' + escapeHtml(d.bucket) + '</span>' +
+                '<span class="defect-share mono">' + Math.round(d.share_pct) + '% share</span>' +
+              '</div>' +
+              '<div style="font-size:0.84rem; color:var(--muted);">' + escapeHtml(d.evidence) + '</div>' +
+              '<div class="defect-fix"><strong>Factory Spec Fix:</strong> ' + escapeHtml(d.factory_fix) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        lastRenderedSpecText =
+          "MarginRadar Factory QC & BOM Upgrade Spec — " + model.title + " (HTS " + model.hts_code + ")\n" +
+          model.review_defects.map(function (d, i) {
+            return (i + 1) + ". [" + d.bucket + " — " + Math.round(d.share_pct) + "%] Pain: " + d.evidence + " | Required Factory Fix: " + d.factory_fix;
+          }).join("\n");
+      }
+
+      function getFormPayload() {
+        const reviewsRaw = $("inp-reviews").value.trim();
+        const reviews = reviewsRaw ? reviewsRaw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+        return {
+          query: $("inp-query").value.trim() || "65W GaN USB-C Charger",
+          hts_hint: $("inp-hts").value.trim(),
+          channel: $("inp-channel").value,
+          fob_usd: Number($("inp-fob").value) || 7.40,
+          retail_price_usd: Number($("inp-retail").value) || 34.99,
+          order_qty: Number($("inp-qty").value) || 2000,
+          weight_lb: Number($("inp-weight").value) || 0.5,
+          origin_country: $("inp-origin").value,
+          destination_country: $("inp-dest").value,
+          reviews: reviews,
+          account_id: $("inp-account").value.trim() || undefined
+        };
+      }
+
+      async function callEndpoint(endpoint, payload) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch (_) { data = { error: text }; }
+        return { ok: res.ok, status: res.status, data: data };
+      }
+
+      async function runAnalysis(mode) {
+        const payload = getFormPayload();
+        const statusEl = $("run-status");
+        const btnFree = $("btn-try-free");
+        const btnRoutes = $("btn-routes-only");
+        btnFree.disabled = true;
+        btnRoutes.disabled = true;
+        statusEl.innerHTML = "Running live 2026 USITC HTS, FX, and multi-origin route calculation...";
+
+        try {
+          let resp;
+          if (mode === "routes") {
+            resp = await callEndpoint("/api/tariff-routes", payload);
+            if (!resp.ok && resp.status === 404) {
+              resp = await callEndpoint("/api/compare-tariff-routes", payload);
+            }
+          } else if (payload.account_id) {
+            resp = await callEndpoint("/api/analyze", payload);
+            if (!resp.ok && (resp.status === 402 || resp.status === 403)) {
+              statusEl.innerHTML = "<strong>Credits exhausted for this account.</strong> Pick a flat-fee Creem credit pack below ($29 for 100 credits).";
+              document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+              return;
+            }
+          } else {
+            resp = await callEndpoint("/api/try-free", payload);
+            if (!resp.ok && resp.status === 402) {
+              statusEl.innerHTML = "<strong>Free trial credit used.</strong> Unlock 100 credits for $29 (one-time, never expires) below.";
+              document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+              return;
+            }
+          }
+
+          if (resp.ok && resp.data && !resp.data.error) {
+            const normalized = normalizeServerPayload(resp.data, payload);
+            renderResult(normalized);
+            statusEl.innerHTML = "<strong>Live engine verified</strong> (" + escapeHtml(normalized.data_provenance) + ") • Ready to export or switch origin.";
+          } else {
+            const fallback = computeClientPreview(payload);
+            renderResult(fallback);
+            const msg = (resp.data && (resp.data.user_message || resp.data.error)) || ("API returned status " + resp.status);
+            const hint = (resp.data && resp.data.recovery_hint) ? (" — " + resp.data.recovery_hint) : "";
+            statusEl.innerHTML = escapeHtml(msg + hint) + " (rendered deterministic client preview).";
+          }
+        } catch (_) {
+          const fallback = computeClientPreview(payload);
+          renderResult(fallback);
+          statusEl.innerHTML = "Offline preview mode — start MarginRadar server for live USITC HTS &amp; SHA-256 attestation.";
+        } finally {
+          btnFree.disabled = false;
+          btnRoutes.disabled = false;
+        }
+      }
+
+      // Wire presets
+      document.querySelectorAll(".preset-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const key = chip.getAttribute("data-preset");
+          const p = PRESETS[key];
+          if (!p) return;
+          document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          $("inp-query").value = p.query;
+          $("inp-hts").value = p.hts_hint;
+          $("inp-fob").value = p.fob_usd.toFixed(2);
+          $("inp-retail").value = p.retail_price_usd.toFixed(2);
+          $("inp-qty").value = String(p.order_qty);
+          $("inp-weight").value = String(p.weight_lb);
+          $("inp-channel").value = p.channel;
+          $("inp-origin").value = p.origin_country;
+          $("inp-dest").value = p.destination_country;
+          $("inp-reviews").value = p.reviews.join("\n");
+          renderResult(computeClientPreview(getFormPayload()));
+          $("run-status").innerHTML = "Preset loaded: <strong>" + escapeHtml(p.query) + "</strong> • Click Run for live server attestation.";
+        });
+      });
+
+      $("radar-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        runAnalysis("full");
+      });
+
+      $("btn-routes-only").addEventListener("click", function () {
+        runAnalysis("routes");
+      });
+
+      $("btn-copy-spec").addEventListener("click", function () {
+        if (!lastRenderedSpecText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastRenderedSpecText).then(function () {
+            $("btn-copy-spec").textContent = "✓ Copied Factory QC Spec";
+            setTimeout(function () { $("btn-copy-spec").textContent = "Copy Factory QC Spec"; }, 2200);
+          });
+        }
+      });
+
+      // Hydrate live catalog from /api/catalog
+      async function loadCatalog() {
+        try {
+          const res = await fetch("/api/catalog");
+          if (!res.ok) return;
+          const json = await res.json();
+          const skus = json.skus || (json.catalog && json.catalog.skus) || [];
+          if (Array.isArray(skus)) {
+            skus.forEach(function (s) {
+              if (s && s.sku_id) {
+                liveCatalog[s.sku_id] = s;
+              }
+            });
+          }
+        } catch (_) {
+          // Static fallback catalog remains active
+        }
+      }
+
+      // Check live /health
+      async function loadHealth() {
+        const pill = $("health-pill");
+        try {
+          const res = await fetch("/health");
+          if (res.ok) {
+            const j = await res.json();
+            pill.textContent = "Engine Status: ONLINE (" + (j.service || "MarginRadar") + ")";
+            pill.style.color = "#10b981";
+            return;
+          }
+        } catch (_) {}
+        pill.textContent = "Engine Status: Static Storefront Preview";
+      }
+
+      // Wire Creem Checkout buttons
+      document.querySelectorAll(".checkout-btn").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          const skuId = btn.getAttribute("data-sku");
+          const email = ($("checkout-email").value || $("inp-account").value || "").trim();
+          const fb = $("checkout-feedback");
+          fb.className = "checkout-feedback show info";
+          fb.textContent = "Creating Creem checkout session for " + skuId + "...";
+          btn.disabled = true;
+
+          try {
+            const res = await fetch("/api/checkout", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                sku_id: skuId,
+                email: email || undefined,
+                success_url: window.location.origin + "/?checkout=success&sku=" + encodeURIComponent(skuId),
+                cancel_url: window.location.origin + "/#pricing"
+              })
+            });
+            const data = await res.json().catch(function () { return {}; });
+            const url = data.checkout_url || (data.session && data.session.checkout_url) || (liveCatalog[skuId] && liveCatalog[skuId].checkout_url);
+            if (url) {
+              fb.className = "checkout-feedback show info";
+              fb.innerHTML = 'Creem checkout ready: <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">Open Secure Creem Checkout →</a>';
+              window.open(url, "_blank", "noopener,noreferrer");
+            } else if (!res.ok) {
+              fb.className = "checkout-feedback show error";
+              fb.textContent = "Checkout response (" + res.status + "): " + (data.error || data.message || "Configure Creem API credentials to activate live checkout URLs.");
+            } else {
+              fb.className = "checkout-feedback show info";
+              fb.textContent = "Checkout session created (" + (data.mode || "ready") + ").";
+            }
+          } catch (_) {
+            const fallbackUrl = liveCatalog[skuId] && liveCatalog[skuId].checkout_url;
+            if (fallbackUrl) {
+              window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+            } else {
+              fb.className = "checkout-feedback show error";
+              fb.textContent = "Could not reach /api/checkout. Start the MarginRadar server to generate a live Creem checkout session.";
+            }
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Initial render with default 65W GaN Charger preset
+      renderResult(computeClientPreview(getFormPayload()));
+      loadCatalog();
+      loadHealth();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "g20_17_crossborder_tariff_sourcing_radar",
+  "brand_name": "MarginRadar",
+  "updated_utc": "2026-12-01T17:07:00Z",
+  "live_creem_skus": {
+    "sku_marginradar_pack_100": {
+      "price_usd": 29.0,
+      "billing_type": "onetime",
+      "credits": 100,
+      "creem_product_id": "prod_7QSH0591pyVlzoWLYLuyDq",
+      "product_url": "https://www.creem.io/product/prod_7QSH0591pyVlzoWLYLuyDq",
+      "verified_checkout_session_id": "ch_2cufrhREecxRNGJjGJcb8y",
+      "verified_checkout_url": "https://www.creem.io/checkout/prod_7QSH0591pyVlzoWLYLuyDq/ch_2cufrhREecxRNGJjGJcb8y"
+    },
+    "sku_marginradar_seller_pro_89": {
+      "price_usd": 89.0,
+      "billing_type": "recurring",
+      "billing_period": "every-month",
+      "credits": 500,
+      "creem_product_id": "prod_IoS7RDlyBuV6m5lJq7ovC",
+      "product_url": "https://www.creem.io/product/prod_IoS7RDlyBuV6m5lJq7ovC",
+      "verified_checkout_session_id": "ch_3JgnVUAfWhIwY4GSiQD3IE",
+      "verified_checkout_url": "https://www.creem.io/checkout/prod_IoS7RDlyBuV6m5lJq7ovC/ch_3JgnVUAfWhIwY4GSiQD3IE"
+    },
+    "sku_marginradar_agency_1000": {
+      "price_usd": 199.0,
+      "billing_type": "onetime",
+      "credits": 1000,
+      "creem_product_id": "prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "product_url": "https://www.creem.io/product/prod_6uq2kdi8HkQBDGtY8AgvrU",
+      "verified_checkout_session_id": "ch_3VAyCvp22XZNezIKwe4Pno",
+      "verified_checkout_url": "https://www.creem.io/checkout/prod_6uq2kdi8HkQBDGtY8AgvrU/ch_3VAyCvp22XZNezIKwe4Pno"
+    }
+  },
+  "live_e2e_micro_ammo_receipt": {
+    "bazaar_run_id": "r_149c0ac6de39",
+    "bazaar_paid_micros": 1783,
+    "bazaar_receipt_sig": "c25ff3937669ce3bbe4f2965692c7168ab2e311fccbc17162bcd9ea4726af949",
+    "combined_live_spend_usd": 0.016783
+  },
+  "compliance_notice": "MarginRadar provides deterministic engineering landed-cost modeling, live USITC/UK HTS tariff estimation, and review-defect clustering tooling only. It is not a licensed customs brokerage and does not provide formal customs, tax, or regulatory counsel.",
+  "privacy_promise": "Zero-data-resale guarantee: private ASINs, FOB factory quotes, and order volumes are never sold or shared; all account telemetry uses salted SHA-256 hashed identifiers.",
+  "channels": {
+    "causal_bazaar": {
+      "channel_name": "Causal Bazaar",
+      "card_id": "crossborder_tariff_sourcing_radar_v1",
+      "domain": "empire.crossborder_tariff_sourcing_radar",
+      "display_name": "MarginRadar — 2026 Cross-Border Landed-Cost, Tariff Route Switch & Review-Defect Engine",
+      "summary": "Deterministic 2026 US/UK/EU/CA/AU landed-cost waterfall, live USITC/UK HTS + Frankfurter FX lookup, 9-lane multi-origin tariff route comparator (CN vs VN vs MX USMCA vs IN vs TH), +10%/+25%/+50% tariff shock stress tests, 2026 Amazon FBA/Shopify/TikTok Shop margin model, and 10-bucket 1-to-3-star review defect factory QC spec.",
+      "is_public": 1,
+      "price_micros": 35000,
+      "price_usd_equivalent": 0.035,
+      "currency": "USD",
+      "publish_status": "published_live",
+      "run_id": "r_1a30724be612",
+      "receipt_sig": "a82e13562aa3497a6b50f0fe6a29d95a29a3c158bb368e1576e2623b82cde31e",
+      "bazaar_publish_run_id": "r_1a30724be612",
+      "bazaar_publish_receipt_sig": "a82e13562aa3497a6b50f0fe6a29d95a29a3c158bb368e1576e2623b82cde31e",
+      "published_utc": "2026-12-01T17:11:32Z",
+      "execution_entrypoint": "/Users/a1-6/Library/Application Support/causal-bazaar/genesis-loop_17/run_hand.py",
+      "actions": [
+        "analyze-product",
+        "compare-tariff-routes",
+        "lookup-hts",
+        "extract-review-gaps",
+        "catalog"
+      ],
+      "tags": [
+        "tariffs-2026",
+        "landed-cost",
+        "section-301",
+        "usmca",
+        "amazon-fba",
+        "shopify-dtc",
+        "hts-usitc",
+        "sourcing",
+        "supply-chain",
+        "review-defects"
+      ],
+      "attestation_field": "attestation_sha256",
+      "provenance_field": "data_provenance"
+    },
+    "treg_hub": {
+      "channel_name": "Treg Hub",
+      "recipe_id": "treg.marginradar.crossborder_tariff_sourcing_v1",
+      "platform_fee_policy": "Zero commission (0% platform take rate on black-box recipe execution)",
+      "execution_model": "black_box_recipe",
+      "listing_status": "ready_for_registration",
+      "billing_spec": {
+        "model": "dynamic_result_billing",
+        "base_call_usd": 0.015,
+        "enriched_wholesale_call_usd": 0.035,
+        "zero_charge_on_error": true,
+        "charge_trigger": "ok == true AND attestation_sha256 present AND len(tariff_routes.routes) >= 6",
+        "settlement_currency": "USD"
+      },
+      "black_box_manifest": {
+        "name": "MarginRadar 2026 Landed-Cost & Multi-Origin Tariff Switch Recipe",
+        "runtime": "http_json_or_mcp",
+        "endpoint": "/api/analyze",
+        "mcp_endpoint": "/mcp",
+        "deterministic_math": true,
+        "upstream_free_sources": [
+          "https://hts.usitc.gov/reststop/search",
+          "https://www.trade-tariff.service.gov.uk/api/v2/search",
+          "https://api.frankfurter.dev/v1/latest?base=USD"
+        ],
+        "optional_wholesale_adapters": [
+          "treg:treg.amazon.product.detail",
+          "treg:serpapi.x.amazon-product",
+          "treg:crawl4ai.amazon.product.reviews",
+          "treg:crawl4ai.shopify.store.products",
+          "monid:tendata/v2/trade/hs-code"
+        ]
+      },
+      "desensitized_output_contract": {
+        "pii_scrubbed": true,
+        "account_identifier_format": "acct_<sha256_prefix_16>",
+        "stripped_fields": [
+          "raw_customer_email",
+          "api_key",
+          "creem_secret",
+          "supplier_contact_pii"
+        ],
+        "guaranteed_output_keys": [
+          "ok",
+          "data_provenance",
+          "hts_classification",
+          "tariff_routes",
+          "channel_economics",
+          "tariff_shock_stress_test",
+          "review_defect_intelligence",
+          "radar_score",
+          "verdict",
+          "verdict_reason",
+          "attestation_sha256",
+          "disclaimer"
+        ]
+      }
+    },
+    "public_mcp_directory": {
+      "channel_name": "Public MCP Directory (Smithery & Glama)",
+      "server_slug": "marginradar-tariff-sourcing",
+      "display_name": "MarginRadar 2026 Tariff & Sourcing MCP",
+      "transport": "streamable-http",
+      "protocol_version": "2024-11-05",
+      "jsonrpc_version": "2.0",
+      "remote_endpoint_path": "/mcp",
+      "discovery_files": {
+        "llms_txt": "/llms.txt",
+        "skill_md": "/skill.md",
+        "guides_hub": "/guides/",
+        "health": "/health"
+      },
+      "one_line_install": "npx -y @smithery/cli install marginradar-tariff-sourcing --client claude --url https://<your-public-https-host>/mcp",
+      "mcp_json": {
+        "mcpServers": {
+          "marginradar": {
+            "transport": "streamable-http",
+            "url": "https://<your-public-https-host>/mcp",
+            "headers": {
+              "Content-Type": "application/json"
+            }
+          }
+        }
+      },
+      "smithery_glama_metadata": {
+        "directories": [
+          "Smithery.ai",
+          "Glama.ai",
+          "MCP.so"
+        ],
+        "license": "Commercial SaaS + Free Trial Tooling",
+        "categories": [
+          "E-Commerce",
+          "Supply Chain & Logistics",
+          "Trade & Tariffs",
+          "Financial Modeling"
+        ],
+        "auth_mode": "optional_account_id_header_or_free_trial",
+        "pricing_summary": "1 free trial run; $29/100 credits one-time, $89/mo 500 credits, $199/1000 credits via Creem.io",
+        "homepage_path": "/",
+        "documentation_path": "/skill.md"
+      },
+      "tools": [
+        {
+          "name": "analyze_product",
+          "description": "Full 2026 landed-cost waterfall, live USITC/UK HTS lookup, 9-lane multi-origin tariff switch (CN/VN/MX USMCA/IN/TH), 2026 Amazon FBA/Shopify/TikTok Shop unit economics, +10%/+25%/+50% tariff shock stress test, 10-bucket review defect factory QC spec, Radar Score (0-100), verdict, and SHA-256 attestation."
+        },
+        {
+          "name": "compare_tariff_routes",
+          "description": "Ranks 9 cross-border origin and freight routes (CN-Sea-LCL, CN-Sea-FCL, CN-Air-DDP, VN-Sea-LCL, MX-Truck-USMCA, IN-Sea-LCL, TH-Sea-LCL, and more) with exact duty breakdown, MPF/HMF, transit days, net margin, and $/unit + annual savings vs. CN baseline."
+        },
+        {
+          "name": "lookup_hts_rate",
+          "description": "Live USITC HTS REST and UK Trade Tariff lookup with 2026 Section 301 China lists and reciprocal country tariff overlays."
+        },
+        {
+          "name": "extract_review_gaps",
+          "description": "Deterministic 10-bucket clustering of 1-to-3-star buyer reviews into actionable factory QC tolerances and BOM upgrade specs."
+        },
+        {
+          "name": "get_marginradar_catalog",
+          "description": "Returns the current MarginRadar flat-fee Creem credit SKU catalog, pricing, credit counts, and checkout metadata."
+        }
+      ]
+    }
+  }
+}
